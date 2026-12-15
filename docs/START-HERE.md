@@ -1,13 +1,13 @@
 # Start here
 
-See the [illustrated installation and workstation guide](https://emmanuelmmanda.github.io/LunaBot-Desktop/guide.html) for current screenshots of Overview, Charts, Trade Desk, manual orders, Strategies, connected assistants and Reports.
+See the [illustrated installation and workstation guide](https://emmanuelmmanda.github.io/LunaBot-Desktop/guide.html) for illustrated examples of Overview, Charts, Trade Desk, manual orders, Strategies, connected assistants and Reports.
 
 LunaBot is a Windows desktop trading workstation. Use a Demo account first, follow the in-app setup, and verify the selected account and trading mode before enabling monitoring.
 
 ## Before installation
 
 - Read the release notes and confirm the installer version and SHA-256 checksum.
-- Windows SmartScreen may pause before opening the installer. Follow the illustrated [SmartScreen checkpoint](guides/install.html#smartscreen): choose **More info**, match the installer name and SHA-256 to the official release, then use **Run anyway** only when they match. Do not disable Windows protection.
+- If [Windows SmartScreen](guides/install.html#smartscreen) appears, keep protections enabled. Inspect the filename and publisher. Do not proceed if you cannot trust the source.
 - MT5 is a separate broker dependency. LunaBot can guide terminal detection and account connection.
 - Review activation status in Settings → About.
 

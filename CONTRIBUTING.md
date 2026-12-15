@@ -12,3 +12,17 @@ Open a pull request into `develop`, check links, accessibility, responsive layou
 Do not publish private LunaBot source, account data, credentials, signing keys, or private diagnostics here. Never force-push `main` or `develop`, and never move an existing release tag.
 
 The public repo's `develop` branch was initialized from the published `main` tip on 2026-10-05. Legacy draft edits were preserved in a local-only stash and were not promoted because their release wording predates the current pilot pages. The current `main` content remains authoritative.
+
+## Website maintenance
+
+The site leads Windows users from verification to a first Paper session. Keep the local Figtree type and crescent, restrained green actions, neutral reading surfaces, generous section spacing and short transitions that respect reduced motion. Guide links should name a task and use the app’s labels. Show only approved Demo or disposable Paper captures, with a caption identifying the environment.
+
+Edit the HTML between the Content markers in `docs/`. The Python standard library script in `scripts/build.py` owns shared navigation, page metadata, guide order and search. Start each guide section with `<section id="stable-anchor"><h2>Task name</h2>`. Preserve existing anchors. Run with Python 3.10 or newer.
+
+```sh
+python scripts/build.py
+python scripts/check.py
+python -m http.server 8964 --bind 127.0.0.1 --directory docs
+```
+
+Review at http://127.0.0.1:8964/ and commit the refreshed HTML and search index together. Pages serves the checked-in files directly. Static links and articles work without JavaScript. Search loads a same-origin index on demand and keeps queries in memory. Only the download page queries GitHub’s latest stable release API. Verify that the EXE and ZIP match the release tag and repository path. Test missing assets, service errors and prereleases with mocked responses before publishing. To roll back a website change, revert its reviewed commit through the normal branch flow and recheck links. Never move release tags.
