@@ -1,0 +1,505 @@
+[
+  {
+    "slug": "install",
+    "title": "Install & first launch",
+    "summary": "Verify the installer and practise with a Paper account.",
+    "topics": [
+      [
+        "download",
+        "Download and verify the file",
+        "Open the latest stable release . Download the Windows x64 setup EXE and SHA256SUMS.txt . If you prefer the installer ZIP, use its own checksum. In the download folder, open PowerShell. Substitute the actual filename inside the quotes. Get-FileHash -LiteralPath \".\\LunaBot_VERSION_x64-setup.exe\" -Algorithm SHA256 Match all 64 characters against the line for that filename. Stop if the checksums differ or the file is missing from the list. For ZIP, choose Extract all and verify the extracted EXE too. The documented installer is unsigned. A SHA-256 match checks file integrity. It cannot prove publisher identity. Run setup only if you trust the source. Updating an existing installation?"
+      ],
+      [
+        "smartscreen",
+        "If Windows SmartScreen appears",
+        "Select More info to inspect the app and publisher. Keep SmartScreen enabled. If in doubt, choose Don’t run and contact support with a redacted screenshot."
+      ],
+      [
+        "welcome",
+        "Set your profile",
+        "Choose Light, Dark or System. Use Continue to step through the tour. On Your profile , enter a display name and choose your display timezone, then select Save & continue . Charts, reports and activity use this timezone. A strategy’s session filter has its own timezone. Welcome tour in the demonstration profile."
+      ],
+      [
+        "account",
+        "Choose an account",
+        "Paper simulator Try the workspace locally with simulated prices and funds. No broker login required. MT5 Demo Use a practice account from your broker and a separate MetaTrader 5 terminal. MT5 Live Real funds are at risk. Live trading requires separate activation and account permissions. Select your environment, then Set up account ."
+      ],
+      [
+        "paper",
+        "Create a Paper account",
+        "Choose Paper simulator . Name the account and set a starting balance. Select Create simulator . In Overview , confirm the label reads PAPER and check the balance."
+      ],
+      [
+        "mt5",
+        "Connect a broker account",
+        "For Demo, connect the terminal and verify your login, server and account type. Some builds can prepare a separate terminal for you. Check version differences if your setup looks different."
+      ],
+      [
+        "ready",
+        "Before your first session",
+        "Confirm the account in the top bar, review risk limits , then choose Observe only while learning. Check the markets you follow before you start monitoring ."
+      ]
+    ]
+  },
+  {
+    "slug": "mt5",
+    "title": "Connect MetaTrader 5",
+    "summary": "Choose an MT5 terminal and verify your Demo account.",
+    "topics": [
+      [
+        "prepare",
+        "Gather your account details",
+        "Use an MT5 Demo account first. Have your account number and exact broker server name ready. Use the server shown by your broker, which can differ between Demo and Live. Enter passwords only in LunaBot or MetaTrader 5."
+      ],
+      [
+        "terminal",
+        "Choose a dedicated terminal",
+        "Choose MT5 Demo , name the account, then select Browse or Detect . Each connected account needs its own terminal and data directory. Keep that terminal open. Guided setup in the 1.0.1 preview . To prepare a new terminal, review the MetaQuotes terms and choose Install for this account . Approve only the official installer. Wait for LunaBot to verify the folder. If needed, return via Operations → Continue setup instead of launching another copy. Sign in or create your Demo account in the dedicated terminal. Use Open MT5 if available, then return to LunaBot. Preview setup screen. No broker connection was made."
+      ],
+      [
+        "access",
+        "Sign in to the selected account",
+        "Check the server and account number. Choose saved access only if the selected terminal already has that account signed in with saved access. If prompted for credentials, use the trading password for this login. MT5 controls saved access separately. Select Connect account once. Keep MT5 available until the check finishes."
+      ],
+      [
+        "verify",
+        "Verify before monitoring",
+        "Match the login, server, account type, currency and permissions. Wait for a fresh sync and compare positions and orders with MT5. If anything differs, leave monitoring off and check the selected terminal."
+      ],
+      [
+        "reconnect",
+        "Reconnect and startup options",
+        "If the connection drops, reconnect the selected account and allow positions and orders to refresh. Avoid repeatedly clicking Start or launching more terminals while the connection is still starting. In Settings → Trading mode , you can choose whether LunaBot reconnects at startup and whether monitoring resumes after a verified reconnect. Automatic mode can then submit eligible entries, so review both settings together."
+      ],
+      [
+        "problems",
+        "Fix a connection problem",
+        "Account or server mismatch Check the exact login, Demo server and terminal. A broker’s website address cannot replace its server name. Password rejected Try the same details in that terminal. Check saved access or the trading password. Avoid duplicate installations. Terminal takes too long Read the progress message, finish any open installer and check network access to the broker. Connected but waiting for prices Check market hours, the exact symbol and quote time. A successful account sync can coincide with stale prices. Understand account status ."
+      ]
+    ]
+  },
+  {
+    "slug": "overview",
+    "title": "Overview & monitoring",
+    "summary": "Check the account, prices and trading mode.",
+    "topics": [
+      [
+        "account",
+        "Confirm the account",
+        "Use the top bar to select your account. Confirm Paper, Demo or Live, then check the last sync time. If disconnected, reconnect and wait for a fresh update before relying on balances or position counts. Paper overview with simulated funds."
+      ],
+      [
+        "numbers",
+        "Read the main numbers",
+        "Account equity The account value including current open profit or loss, as last reported. Open positions Positions currently recorded for the account. Pending orders are separate. Tracked net P&L Profit or loss over the records LunaBot has tracked. Read the displayed period and coverage. Drawdown A fall from previously observed account equity. Stored samples may miss price moves between updates."
+      ],
+      [
+        "markets",
+        "Watch markets and strategies",
+        "Watched markets lists the markets being followed, their quotes and freshness. Active strategies shows each market, timeframe and latest activity. A strategy may be monitoring without producing a trade. Read its latest activity, then open the strategy to inspect its settings. Current Scouts shows recent actionable trade ideas. Closed, rejected and expired Scouts are kept in history."
+      ],
+      [
+        "modes",
+        "Choose how entries are handled",
+        "Observe only Watch account and strategy activity without submitting strategy entries. Review & approve Review an eligible proposal before approving it. Automatic Eligible entries can be submitted under your saved strategy, account and risk settings. Save mode changes in Settings → Trading mode . Changing the mode does not close existing trades."
+      ],
+      [
+        "pause",
+        "Start or pause monitoring",
+        "Use Start in the top bar only after confirming the account, mode and strategy settings. Use Pause new entries to block new entries while existing management continues. A full pause can stop local trade management. Review Stop LunaBot’s managed MT5 terminal when I pause in startup settings. Broker-held orders and positions can remain open. From the system tray, open Quick Monitor to check status or Open LunaBot for the full workspace."
+      ]
+    ]
+  },
+  {
+    "slug": "charts",
+    "title": "Charts & markets",
+    "summary": "Track a symbol, compare timeframes and check spreads.",
+    "topics": [
+      [
+        "watch",
+        "Add a watched market",
+        "In Settings → Markets , search your broker’s list and enable the exact symbol. Check suffixes carefully. Refresh the list if a symbol is missing. Saving a strategy also registers its market for that account."
+      ],
+      [
+        "chart",
+        "Open and arrange charts",
+        "If your build includes the desktop preview, open Analysis to inspect candles, strategy evidence and exported data. Open Overview → Charts . Select a symbol and timeframe. Choose the available one-, two- or four-chart layout. Set each panel’s market and timeframe. Use the chart controls to move, zoom or reset the view. Check the chart’s displayed candle range. A chart can show a limited part of the available history. Paper chart with simulated prices."
+      ],
+      [
+        "prices",
+        "Read prices and spread",
+        "Spread is the difference between Bid and Ask. It appears in broker points, which vary by instrument and can differ from pips. Check quote freshness separately from the timestamp of the last closed candle."
+      ],
+      [
+        "time",
+        "Timeframes and timezones",
+        "M1, M5 and M15 represent one-, five- and fifteen-minute candles. H1 is hourly and D1 is daily. Strategies evaluate the timeframe saved in their own settings. Your display timezone changes how dates are shown. It does not automatically change a strategy’s session window. Set that window’s timezone explicitly in the builder."
+      ],
+      [
+        "trade",
+        "Move to trading",
+        "Open the trading workspace from Trade Desk to use the chart beside an order ticket. Confirm the account and symbol again before entering terms. See Prepare a market order ."
+      ]
+    ]
+  },
+  {
+    "slug": "trading",
+    "title": "Trade Desk & orders",
+    "summary": "Preview an order and check what the broker received.",
+    "topics": [
+      [
+        "desk",
+        "Find the right trading view",
+        "Trade Desk separates Positions , Orders , Proposals , Scouts and Activity . Open the trading workspace for the chart and manual order ticket. Positions are open trades. Orders are pending broker instructions. Proposals and Scouts are trade ideas or requests that have not necessarily reached the broker."
+      ],
+      [
+        "market",
+        "Preview a market order",
+        "Confirm the account and market. For practice, verify the Paper or Demo label. On the Market ticket, choose Buy or Sell . Check Volume · lots , Stop loss and Take profit . Review suggested values before accepting them. Read Bid, Ask and Spread. Choose Preview order to check terms without submitting. A chart can show closed candles even when the current quote is missing. If prices are stale, wait for a fresh quote and preview again. MT5 Demo. The chart shows historical candles. The quote was unavailable at capture."
+      ],
+      [
+        "pending",
+        "Prepare a pending order",
+        "Select Pending , choose the supported order type, and enter entry price, stop loss, take profit and expiry. Buy limit / Sell limit A limit order requests a price on the favourable side of the current market. Review the broker’s price rules in the preview. Buy stop / Sell stop A stop order waits for price to reach the trigger in the order direction. The broker decides which order types and distances are allowed. A broker-held pending order can fill while LunaBot is closed."
+      ],
+      [
+        "preview",
+        "Submit and confirm the outcome",
+        "Review the account, symbol, side, volume, entry or quote, protection, costs and risk. If rejected, read the reason before correcting the ticket. Preview again after changing any term. Submit only if the final terms match your intent. Inspect the broker response and confirm the resulting position or pending order. Uncertain result or timeout? Open the original request in Activity , refresh broker records and compare positions and orders in MT5. Do not resubmit while the outcome is unknown. A second order could duplicate the first. Reconnect and reconcile ."
+      ],
+      [
+        "manage",
+        "Modify or close a trade",
+        "Open a position to inspect its current details and available actions. Review any stop-loss, take-profit or management change before confirming it. Local management plans and broker-held SL/TP are separate. Open a pending order to inspect, amend or cancel it where supported. Cancellation needs confirmation from the broker. Removing an idea or dismissing an alert does not cancel an order. To exit a position, use its close action and confirm the recorded result. Pausing entries does not close existing positions."
+      ],
+      [
+        "scouts",
+        "Review proposals and Scouts",
+        "Open a proposal to inspect its terms and approve or reject it. Check the broker result after approval. Only a confirmed fill establishes execution. A Scout is an assistant’s assessment of a possible setup. Its assessment cannot predict profit. Find active ideas in Current Scouts and rejected, expired or closed items in history."
+      ]
+    ]
+  },
+  {
+    "slug": "reports",
+    "title": "Trading reports",
+    "summary": "Review results for a date range and export a report.",
+    "topics": [
+      [
+        "range",
+        "Choose account and dates",
+        "Select the account and open Report . Set From and To , then select Apply filter . Check the timezone and period coverage before comparing totals. A sample report from a local Paper profile."
+      ],
+      [
+        "overview",
+        "Overview",
+        "Start with net P&L, initial account equity, observed drawdown and unresolved orders. The equity chart shows the records available for the selected view. Cash movements are distinct from trading profit. Stored equity samples do not capture every market movement between updates."
+      ],
+      [
+        "performance",
+        "Performance",
+        "Use Performance to inspect trading results and strategy attribution. Compare trade counts, net results and the strategy version attached to those trades. Trades without a strategy attribution remain separate. A high win rate with few trades is different from the same rate over a longer, well-recorded period."
+      ],
+      [
+        "review",
+        "Review",
+        "Use Review to check connection and sync status, unresolved requests, Scouts and recent warnings or errors. If an order remains unresolved, inspect it in Trade Desk and refresh the broker record. A green connection indicator alone does not explain an individual order’s outcome."
+      ],
+      [
+        "export",
+        "Export or save a PDF",
+        "Check the account, selected report and date range. Use Export for Excel for the supported tabular export. Use Print / PDF and select your printer or the system’s PDF destination. Open the saved file and check its account, dates and pages before sharing. Open exports folder helps locate saved exports. Remove account identifiers before sharing a report publicly."
+      ],
+      [
+        "activity",
+        "Find an individual event",
+        "Use Audit trail or Trade Desk’s Activity view to inspect a particular action. Use Research reviews when you need to save and check the records around a problem."
+      ]
+    ]
+  },
+  {
+    "slug": "strategies",
+    "title": "Set up a strategy",
+    "summary": "Save a draft, set limits and investigate skipped entries.",
+    "topics": [
+      [
+        "choose",
+        "Choose or import a strategy",
+        "In Strategies , choose Add strategy or open Library for an available recipe. Use Import JSON for supported definitions. Imported strategies start disabled and inherit the account mode."
+      ],
+      [
+        "builder",
+        "Save a draft",
+        "Market. Select the exact symbol and timeframe. Parameters. Review each rule for this strategy type. Filters. Add the entry restrictions you intend to use. Risk & execution. Review allocation, spread limit, minimum reward/risk and execution mode. Review. Name the strategy, save and check its enabled state. Leave it disabled while testing. Saving also registers that market for the account. Example settings in a local test profile."
+      ],
+      [
+        "filters",
+        "Choose filters deliberately",
+        "Session window Choose start/end times, weekdays and the timezone for that trading window. Quote freshness / spread Reject entries when a quote is stale or the spread exceeds your limit. Cooldown / frequency Limit how often the strategy version can create new entries. News blackout Block entries around selected economic releases during monitoring. This calendar filter is not applied to historical backtest replay. Without filters, signal rules and account checks still apply. A candle can close without producing a trade."
+      ],
+      [
+        "activate",
+        "Activate and monitor",
+        "Review the saved market, timeframe, version and risk settings. Check the account mode . Inherit uses that mode. Account permissions and limits still apply. When ready, activate, confirm the mode and start monitoring. Read the latest activity to verify evaluation. Automatic mode can submit eligible orders."
+      ],
+      [
+        "edit",
+        "Edit, test or archive",
+        "Open a strategy and select Edit to return to the builder. Review all five steps before saving. Keep the version in mind when comparing research and trading results. Run a backtest to inspect historical behaviour. Forward Test shows observations collected over actual elapsed time. Archiving disables the strategy and preserves its history. Restoring an archived strategy leaves it disabled until you review and activate it."
+      ],
+      [
+        "no-trade",
+        "Check why a strategy is waiting",
+        "Open the strategy and read the latest activity. A valid no signal result needs no repair. Check monitoring, enabled state and account mode. Observe only does not submit entries. Verify the symbol, quote freshness and enough closed candles for warm-up. Check the session timezone, spread, news settings and account limits before changing rules."
+      ]
+    ]
+  },
+  {
+    "slug": "research",
+    "title": "Research & backtests",
+    "summary": "Replay historical data and compare tests with the same costs.",
+    "topics": [
+      [
+        "first",
+        "Start a backtest",
+        "Save a strategy first, then open Research → Add research . Select the intended strategy, market, timeframe and version. Choose Single replay for a first run, or Walk-forward windows to test successive later windows. Enter Closed bars to load (200–10,000) and Fixed test volume · lots . Review assumed spread, slippage, commission and the other displayed valuation settings. Select Run backtest . Test volume and assumed costs describe the run. They do not change the account’s live trading rules or place orders. Backtest setup in Paper. Test costs apply to the replay only."
+      ],
+      [
+        "progress",
+        "Open a run",
+        "The list shows strategy, market, method, requested bars and status. Choose View details to read progress or a completed result. An active run can be cancelled using Cancel run . Open Run configuration to see the settings saved with that run. If it fails, read the error before changing the strategy or starting another test."
+      ],
+      [
+        "results",
+        "Read the results",
+        "Net P&L The test’s profit or loss after its modelled costs. Closed trades and win rate How many trades completed and the share that ended with positive net results. A small trade count gives limited information. Profit factor Gross profit relative to gross loss. Read it alongside trade count and drawdown. Equity curve and drawdown How the modelled account value changed. Bar-close sampling can miss movements within a candle. Requested, supplied and scored bars Different counts can reflect available history and the candles needed to initialise indicators. Read the assumptions and limits below the results. A qualification label covers only the app’s stated checks. It cannot predict future results."
+      ],
+      [
+        "change",
+        "Change settings and compare",
+        "A completed run keeps its saved configuration. To test a change, select Add research and create another run. To change the strategy itself, edit it in Strategies , save, then select the intended version for the next run. Change one assumption at a time where possible. Compare the same market, timeframe, bar range and costs before drawing conclusions from a difference."
+      ],
+      [
+        "methods",
+        "Other research methods",
+        "Train, then test Separate earlier and later portions of the data using the configured windows. Walk-forward windows Inspect successive training/test windows. Training prefixes are not automatically fitted or optimised. Compare a parameter Compare declared parameter variants. Stress trading costs Compare declared spread, slippage or commission scenarios. Use the labelled controls first. Training ends at bar is an absolute boundary within the loaded history and includes warm-up. Keep warm-up below that boundary, and the boundary below the total loaded bars. With 2,000 loaded bars, you could use 500 warm-up bars, end training at bar 1,000 and set 500 bars per test window. Each child needs at least 200 bars including warm-up. Incomplete final windows are not scored. Expert options · JSON is closed by default. Opening it makes its JSON replace the guided settings. Review it before submitting. Training prefixes reserve earlier data but do not automatically fit or optimise strategy parameters. The summary shows the window layout before the run."
+      ],
+      [
+        "candidate",
+        "Preview only · Strategy research",
+        "The 1.0.1-rc.1 preview includes Research → Strategy research . Import the supplied catalog, choose a market and inspect a hypothesis. Review rules, competing explanations and missing data. The process check uses synthetic data to test selection. Its result cannot measure market performance. Check time alignment, session data and costs separately. Completing a run never activates a strategy."
+      ],
+      [
+        "reviews",
+        "Investigate a trading problem",
+        "In Research, start a review for the account, strategy, Scout, proposal or order. Select Run checks to compare the saved records. OK applies to that check alone. Not enough data means the records cannot answer it. Reviews do not start an assistant session."
+      ]
+    ]
+  },
+  {
+    "slug": "operations",
+    "title": "Operations",
+    "summary": "Check terminal health, reconnect or resume setup.",
+    "topics": [
+      [
+        "accounts",
+        "Choose an account",
+        "In builds with Operations , select an account tab directly. Switching accounts elsewhere can leave this tab unchanged. Open it to check setup, monitoring and terminal details. Paper works locally. Each connected MT5 account needs a separate terminal and data directory. Preview build with an isolated Paper account."
+      ],
+      [
+        "status",
+        "Distinguish sync from fresh quotes",
+        "Connected means the selected login was verified and records synced. Check the last sync time, quote time and monitoring state separately. A terminal can stay connected while the market is closed."
+      ],
+      [
+        "computer",
+        "Read resource usage",
+        "Compare LunaBot’s CPU and memory use with available Windows memory and disk space. The shared engine counts once. Account details can show a worker and its verified terminal separately. Unavailable means Windows did not provide a measurement."
+      ],
+      [
+        "actions",
+        "Reconnect and reconcile",
+        "Choose the account and reconnect. Match broker positions, pending orders and any uncertain request before resuming monitoring. Stopping a terminal can interrupt local management. Broker positions and pending orders can remain open. Use Pause new entries if you only need to block new entries."
+      ],
+      [
+        "setup",
+        "Resume setup",
+        "Select Continue setup to return to the running job. Check its stage, last update and any open installer prompt. Cancelling setup in LunaBot can leave the separate MetaQuotes installer running. After setup, confirm the broker, masked login, environment, price freshness and open trades. Check monitoring separately."
+      ]
+    ]
+  },
+  {
+    "slug": "connected-apps",
+    "title": "Connected apps",
+    "summary": "Grant, verify or revoke an assistant’s access.",
+    "topics": [
+      [
+        "client",
+        "Choose your client",
+        "Open Settings → Connected apps . Select Connect assistant . Choose Codex, Claude Desktop, Claude Code or Other. Give the connection a recognisable name and choose its access duration. The selected assistant must support MCP. Its installation and sign-in are separate from installing LunaBot."
+      ],
+      [
+        "accounts",
+        "Limit accounts and permissions",
+        "Select one Paper or Demo account. Start with Account records alone for a read-only check. Review every selected permission after choosing a group. Read & research Read balances, trades and saved records or run research. Strategy & Scouts Prepare proposals, disabled drafts or changes to Scout handling. Account controls Change specific risk limits, trading mode or monitoring settings. Broker operations Request orders or position changes. Manual preview and submission require separate permissions. Sample permission draft. No client is connected."
+      ],
+      [
+        "configure",
+        "Configure the client",
+        "Select Create and continue , then follow the client setup instructions. The app can help detect supported hosts and prepare their local configuration. Use manual configuration when the guided option is unavailable. Keep existing unrelated client settings. Restart the client if required."
+      ],
+      [
+        "verify",
+        "Verify a real request",
+        "Run the local connection test. In your assistant, ask it to read account status without changes. Return to Connected apps . Check the active session and latest request. A successful local test alone cannot verify the client connection."
+      ],
+      [
+        "manage",
+        "Manage or revoke access",
+        "Use Manage to change the connection’s accounts or permissions. Saving rotates access, so the client must reconnect. The row’s additional actions include setup, test, access rotation and revocation. Review Scout policy separately. Research-only records ideas. Approval-required prepares eligible proposals. Automatic handling also needs the required account mode and execution permissions. Revoking a connection stops its access. It does not close existing broker positions."
+      ],
+      [
+        "help",
+        "If the assistant cannot connect",
+        "Check that the selected client is installed, its configuration loaded, LunaBot is available, the grant has not expired and the account is shared. After access rotation, update or reload the client configuration as instructed. Never send the connection credential, broker password or licence token in a public issue."
+      ]
+    ]
+  },
+  {
+    "slug": "mcp",
+    "title": "Use an MCP assistant",
+    "summary": "Try a read-only request and review a proposal.",
+    "topics": [
+      [
+        "start",
+        "What you need",
+        "Use LunaBot on Windows, a Paper or MT5 Demo account and a client that supports the Model Context Protocol (MCP). The client may require its own sign-in or subscription. Try the interactive example before connecting an account."
+      ],
+      [
+        "connect",
+        "Connect in four steps",
+        "In LunaBot, open Settings → Connected apps → Connect assistant . Choose Codex, Claude Desktop, Claude Code or Other. Select your Paper or Demo account. Start with Account records ; add Research jobs if needed. Create the connection and follow its configuration instructions. Restart the client if it needs to load the new settings. Ask the assistant to read your account status. Confirm a real request appears in LunaBot’s connection activity. Your client must support the MCP connection. See Connected apps for configuration and troubleshooting."
+      ],
+      [
+        "first",
+        "Make a read-only request",
+        "Read my shared Demo account in LunaBot. Tell me whether it is connected, which trades are open and whether monitoring is running. Make no changes. Match the account in the answer with the one you shared. Check the request in Connected apps . Troubleshoot access if it is missing."
+      ],
+      [
+        "trade",
+        "From a request to a trade",
+        "Ask for a setup. Name the market and account. Ask the assistant to use available current data and saved limits, and explain when it would choose no trade. Prepare it in LunaBot. A permitted assistant can submit a Scout or preview a protected manual order. A description in chat is not an order. Review the terms. Inspect the market, side, size, stop, target, costs and estimated risk. Ask for missing details. Approve when appropriate. In Review mode, eligible proposals wait for approval. Manual submission requires its separate permission and exact preview. LunaBot rechecks the request at submission. Check the result. Confirm the broker response and resulting position or pending order. A request may be rejected, expire or require reconciliation. Automatic Scout handling requires compatible account mode, Scout policy and execution permissions. Live use also needs Live activation. Grant these deliberately after you understand the Demo workflow."
+      ],
+      [
+        "prompts",
+        "Copy a sample prompt",
+        "The prompt library includes account checks, historical research, Scouts, strategy drafts, order previews and trade reviews. Review permissions for each example before using it."
+      ],
+      [
+        "limits",
+        "Check the evidence",
+        "Ask for the underlying LunaBot result and any missing market data. Confirm costs and history before relying on a comparison. An assistant can make mistakes. A backtest cannot guarantee profit."
+      ],
+      [
+        "control",
+        "Stay in control",
+        "In Connected apps , change the accounts and actions a client may access, inspect its activity or revoke it. Saving changed permissions rotates access and requires reconnecting the client. Use Pause new entries to stop new entries while broker sync and existing-position management continue. Full monitoring pause follows your managed-MT5 preference and can also stop local management. Broker-held stops and targets remain at the broker. Never paste connection credentials or broker passwords into a public conversation. For assistance, email luneya17@gmail.com ."
+      ]
+    ]
+  },
+  {
+    "slug": "settings",
+    "title": "Settings & support",
+    "summary": "Change account limits, recover a PIN or check for updates.",
+    "topics": [
+      [
+        "mode",
+        "Trading mode and startup",
+        "In Trading mode , choose Observe only, Review & approve or Automatic and save. Choose separately whether the app should reconnect at startup, resume monitoring after reconnect or stop the managed MT5 terminal when paused. Automatic monitoring can submit eligible entries after startup. Read the confirmation before saving that combination."
+      ],
+      [
+        "risk",
+        "Risk limits and markets",
+        "Risk limits contains account limits for trade risk and the other supported account controls. Review units carefully, especially percentages, lots and broker points. Markets controls the watched symbols. Changes are account-specific. Check which account is selected before saving."
+      ],
+      [
+        "personalise",
+        "Profile, appearance and the tray",
+        "Use the profile menu to edit your display name and timezone. Choose the supported Light, Dark or System appearance. Review desktop preferences for minimising or closing to the tray and whether Exit from the tray is allowed while the app is locked. Closing a window to the tray can leave LunaBot running. Quick Monitor gives a small account view. Use its full-workstation action when you need the chart, order ticket or detailed settings."
+      ],
+      [
+        "lock",
+        "App lock and PIN",
+        "Use Authentication to manage the local app lock. If you lose the PIN, start recovery from the lock screen and send the displayed App code to support. PIN recovery is separate from licence renewal. Never share the PIN, trading password or full activation token."
+      ],
+      [
+        "activation",
+        "Activation",
+        "Open About → Licence details to see the device code, activation state and expiry. After expiry, new exposure is blocked. You can still view records and use permitted cancellation, closure and protection that does not increase exposure. Activation does not automatically resume trading. For renewal or device replacement, contact support with the device code. Re-downloading an existing licence does not extend its expiry."
+      ],
+      [
+        "updates",
+        "Check for updates",
+        "Open About → Check for updates . Read the release notes and update checklist before installing. Public releases come from GitHub and require your action."
+      ],
+      [
+        "support",
+        "Get help",
+        "Check Setup status for connection issues and Audit trail for recorded actions. Include your LunaBot and Windows versions and steps to reproduce. Email luneya17@gmail.com for private support or report a public issue . Remove account details, passwords, PINs, tokens and private logs from screenshots and messages."
+      ]
+    ]
+  },
+  {
+    "slug": "analysis",
+    "title": "Analysis workspace · Preview",
+    "summary": "Preview a market, inspect closed candles and export a chart’s data.",
+    "topics": [
+      [
+        "market",
+        "Choose a market and timeframe",
+        "This preview uses a synthetic Paper account. If your build has no Analysis tab, use Overview → Charts . The standard download excludes preview builds. Check the account in the top bar. Open Analysis and select Markets to show the watchlist. Pick the exact broker symbol. If it’s missing, add a watched market . Choose a timeframe above the chart. For example, H1 shows hourly candles. Use the arrows to move through history, the plus and minus buttons to zoom, or Latest to reset the view. Analysis preview · Synthetic EURUSD history in Paper. No current quote was available."
+      ],
+      [
+        "inspect",
+        "Inspect a closed candle",
+        "Select a candle and open Inspector → Properties to see its time, open, high, low, close and ticks. Use Chart layers to show or hide moving averages and tick volume. For a table of visible bars, open Activity → Candles . No quote means a current bid and ask are unavailable. Historical candles can still appear. Check Evidence for the source, last history read, quote time and gaps. After a failed refresh, the chart may still show cached data."
+      ],
+      [
+        "evidence",
+        "Trace a signal or execution",
+        "Enable Signals and Executions . Triangles mark proposals and diamonds mark recorded deals. Check Activity → Timeline for events outside the closed history or with unverified clock alignment. In Evidence , look for the matching strategy version, last evaluation and reason. Open Risk for modeled exposure and account limits. Price gaps, fees and slippage can increase the actual loss."
+      ],
+      [
+        "save",
+        "Save a view or export candles",
+        "Choose Save under Saved analyses to save or replace the timeframe, zoom and layers for this market. Use Reset layout to restore the arrangement of panels. Review the visible time range before selecting CSV . The file contains the visible candles and indicators. Account activity stays out of this export. To inspect an order, go to Trade Desk ."
+      ]
+    ]
+  },
+  {
+    "slug": "ai",
+    "title": "AI workspace · Preview",
+    "summary": "Check a model and review a single read-only question.",
+    "topics": [
+      [
+        "provider",
+        "Choose a provider",
+        "The built-in AI workspace is a read-only desktop preview. It cannot place orders or change settings. For a separate assistant with account permissions, use Connected apps . Open AI , confirm the selected Paper account and choose a connection in Provider . Local · OpenAI compatible Start a trusted model server on this computer that supports Chat Completions. Enter its port and exact model ID. A local server may log or forward requests. OpenAI In the Windows desktop app, enter your API key in the dedicated field and select Save key . Enter a model ID available to your API account. Usage may incur charges. AI preview · Local provider setup in Paper. Use your own server’s port and model ID."
+      ],
+      [
+        "check",
+        "Check model access",
+        "Choose Check model . This looks up the model with your provider. The question and account details stay in LunaBot during this check. If access fails or expires, check the connection, port or key and exact model ID before trying again. A successful lookup confirms that the provider lists the model. A later request can still fail."
+      ],
+      [
+        "review",
+        "Review what you’re sharing",
+        "Enter a question, such as “What should I check before interpreting a backtest?” Leave credentials and identifying details out. Leave account context off for a general question. To ask about this account, select Include this account’s risk settings once . Check the environment, account mode and three risk percentages. Select Review question . Check the destination, model and text. Expand View exact question data to inspect the request. Choose Edit to change it. Only when ready, select Send once . If the review expires, review the question again. AI preview · The local destination and risk settings are examples. No broker account or paid provider was used."
+      ],
+      [
+        "answer",
+        "Verify and clear the answer",
+        "Check the response against your saved settings and Analysis evidence . The model can make mistakes. Each question stands alone. If a request times out, check the provider before sending again. Choose Clear answer or leave the workspace to clear the displayed response. The provider may retain its own records. Remove key clears a saved OpenAI key from LunaBot. Revoke it with the provider to disable it there too."
+      ]
+    ]
+  }
+]

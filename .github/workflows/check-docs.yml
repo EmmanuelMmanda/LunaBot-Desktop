@@ -1,0 +1,28 @@
+name: Check public documentation
+
+on:
+  pull_request:
+  push:
+    branches: [develop]
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Compare Pages, search, README and workstation guide
+        run: python3 scripts/build.py --check
+      - name: Check local links, assets and anchors
+        run: python3 scripts/check.py
+      - name: Check client scripts
+        run: |
+          node --check docs/site.js
+          node --check docs/mcp.js
