@@ -20,6 +20,11 @@
         "Choose Light, Dark or System. Use Continue to step through the tour. On Your profile , enter a display name and choose your display timezone, then select Save & continue . Charts, reports and activity use this timezone. A strategy’s session filter has its own timezone. Welcome tour in the demonstration profile."
       ],
       [
+        "trial",
+        "Check your trial expiry",
+        "In the 1.1.0-rc.5 preview , new trials default to three calendar months . The offline trial starts when you first open LunaBot. For example, a trial starting on January 31 ends on April 30 at the same UTC time. Open Settings → About to see your actual expiry. Existing trials keep their recorded dates. An issued licence may specify a different term. The current public download may be an earlier version."
+      ],
+      [
         "account",
         "Choose an account",
         "Paper simulator Try the workspace locally with simulated prices and funds. No broker login required. MT5 Demo Use a practice account from your broker and a separate MetaTrader 5 terminal. MT5 Live Real funds are at risk. Live trading requires separate activation and account permissions. Select your environment, then Set up account ."
