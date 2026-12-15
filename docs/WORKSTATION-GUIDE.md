@@ -1,21 +1,36 @@
 # LunaBot user guide
 
-The complete [LunaBot user guide](https://emmanuelmmanda.github.io/LunaBot-Desktop/guide.html) has separate pages for each main part of the app.
+[Browse and search the illustrated guides](https://emmanuelmmanda.github.io/LunaBot-Desktop/guide.html)
 
-1. [Install & first launch](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/install.html) — Download LunaBot, choose your appearance and set up your first account.
-2. [Connect MT5](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mt5.html) — Select the right terminal and connect the exact broker account you intend to use.
-3. [Overview & monitoring](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/overview.html) — Check your account, active strategies and open trades before starting the day.
-4. [Charts & markets](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/charts.html) — Follow the right broker symbols and arrange charts for the way you trade.
-5. [Set up strategies](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/strategies.html) — Choose a strategy, review its settings and decide when it may trade.
-6. [Manual trades & orders](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/trading.html) — Prepare an order, review its exact terms and follow the broker’s response.
-7. [Research & backtests](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/research.html) — Set up a historical test, compare changes and read the results with the settings that produced them.
-8. [Trading reports](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/reports.html) — Review trading results, account activity and unresolved orders, then export the period you need.
-9. [Connected apps](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/connected-apps.html) — Connect an assistant to the accounts and actions you choose.
-10. [Operations](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/operations.html) — Check each account's setup, connection, monitoring state and computer resource use.
-11. [Settings, updates & help](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/settings.html) — Personalise LunaBot and manage account rules, app access and updates.
+## Getting started
 
-Start with installation and MT5 setup. The longer guides cover strategy settings, manual order preview and submission, and research runs. Smaller reference pages explain charts, reports, account settings and the system tray.
+- [Install & first launch](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/install.html) — Verify the installer and practise with a Paper account.
+- [Connect MetaTrader 5](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mt5.html) — Choose an MT5 terminal and verify your Demo account.
+- [Overview & monitoring](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/overview.html) — Check the account, prices and trading mode.
 
-Images use an isolated demonstration profile. Paper prices and balances are simulated. MT5 form images contain no account credentials.
+## Markets & orders
 
-[Download LunaBot](https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/latest) · [Product limits](PRODUCT-LIMITS.md) · [Support](mailto:luneya17@gmail.com)
+- [Charts & markets](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/charts.html) — Track a symbol, compare timeframes and check spreads.
+- [Trade Desk & orders](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/trading.html) — Preview an order and check what the broker received.
+- [Trading reports](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/reports.html) — Review results for a date range and export a report.
+
+## Strategies & research
+
+- [Set up a strategy](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/strategies.html) — Save a draft, set limits and investigate skipped entries.
+- [Research & backtests](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/research.html) — Replay historical data and compare tests with the same costs.
+- [Operations](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/operations.html) — Check terminal health, reconnect or resume setup.
+
+## Assistants & settings
+
+- [Connected apps](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/connected-apps.html) — Grant, verify or revoke an assistant’s access.
+- [Use an MCP assistant](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mcp.html) — Try a read-only request and review a proposal.
+- [Settings & support](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/settings.html) — Change account limits, recover a PIN or check for updates.
+
+## Desktop preview
+
+- [Analysis workspace](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/analysis.html) — Preview a market, inspect closed candles and export a chart’s data.
+- [AI workspace](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/ai.html) — Check a model and review a single read-only question.
+
+Preview screens use simulated Paper accounts. Check your installed version before following those guides.
+
+[Windows releases](https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/latest) · [Product limits](PRODUCT-LIMITS.md) · [Support](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/settings.html#support)

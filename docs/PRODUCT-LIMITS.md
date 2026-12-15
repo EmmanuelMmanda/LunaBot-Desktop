@@ -14,6 +14,6 @@ No profitability, broker certification, investment advice or independent audit i
 
 ## Public release channel
 
-The latest public stable release is **LunaBot 0.2.5**. The Download button resolves the latest non-prerelease release; prereleases are not linked from the normal download flow. The current installer is unsigned. A SHA-256 checksum verifies file integrity, not publisher identity; do not disable Windows security protections. Read [release status](releases.html) and the matching release notes before installing.
+The [official release channel](https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/latest) identifies the latest stable version. The Windows download excludes prereleases. The 0.2.5 installer is unsigned. SHA-256 checks file integrity and cannot verify the publisher. Keep Windows security protections enabled. Read [release status](releases.html) and the matching notes before installing.
 
 Passing software checks, connecting an account or observing a Demo run does not certify every broker, a clean-machine installation, Live execution, profitability or future results. Account-level risk limits are not a cross-host ownership fence or a combined portfolio guarantee.
