@@ -1,30 +1,17 @@
-# Start here
+# Start with LunaBot
 
-See the [illustrated installation and workstation guide](https://emmanuelmmanda.github.io/LunaBot-Desktop/guide.html) for illustrated examples of Overview, Charts, Trade Desk, manual orders, Strategies, connected assistants and Reports.
+LunaBot is a Windows desktop trading workstation. Use the [illustrated user guide](https://emmanuelmmanda.github.io/LunaBot-Desktop/guide.html) to find a specific task. The screenshots show the desktop preview. See [release notes](https://emmanuelmmanda.github.io/LunaBot-Desktop/releases.html) for the current Windows download.
 
-LunaBot is a Windows desktop trading workstation. Use a Demo account first, follow the in-app setup, and verify the selected account and trading mode before enabling monitoring.
+1. [Download and verify the installer](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/install.html#download). Keep Windows security protections enabled.
+2. [Set up Paper](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/install.html#paper) with simulated prices and funds, or [connect MT5 Demo](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mt5.html) using a separate broker terminal.
+3. In [Overview](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/overview.html), check the account, timezone, market data and trading mode. Start with Observe only.
+4. [Save an inactive strategy](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/strategies.html). [Run a backtest](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/research.html) and compare its assumptions and costs with your intended market.
+5. [Preview a practice order](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/trading.html#market). Stop at the preview unless you intend to submit.
 
-## Before installation
+## Assistants
 
-- Read the release notes and confirm the installer version and SHA-256 checksum.
-- If [Windows SmartScreen](guides/install.html#smartscreen) appears, keep protections enabled. Inspect the filename and publisher. Do not proceed if you cannot trust the source.
-- MT5 is a separate broker dependency. LunaBot can guide terminal detection and account connection.
-- Review activation status in Settings → About.
+[AI Chat](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/ai.html) lets you review each message before sending it to a model. To use an external assistant, [connect an MCP client](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/connected-apps.html) with read-only access and verify a real request. Keep credentials out of chat.
 
-## First run
+## If something goes wrong
 
-1. Install a published release from the Releases page.
-2. Choose Paper to learn the workspace with synthetic data, or connect an MT5 Demo account.
-3. Review the account, strategy, risk settings, timezone and monitoring mode.
-4. Start monitoring only after confirming the account and mode shown in LunaBot.
-5. Review order and broker outcomes in the activity and report views.
-
-## Connected assistants
-
-LunaBot supports account-scoped MCP connections for compatible clients. Select the client in Settings, choose accounts and permissions, configure its local MCP entry and verify with a real client request. A local setup test alone does not prove that the assistant has connected.
-
-## Troubleshooting
-
-If a page reports stale account data, reconnect the selected account and wait for broker reconciliation before acting. If an order outcome is uncertain, inspect its recorded request and broker status; do not resubmit with a new idempotency key. If the local PIN is lost, use the lock screen's reactivation request and contact support with the displayed App code. Never send your PIN, broker password or licence token by email.
-
-For a product issue, open a GitHub issue with LunaBot version, Windows version, steps to reproduce and a sanitised screenshot. Email [luneya17@gmail.com](mailto:luneya17@gmail.com) for private support.
+If account data is stale or an order outcome is unknown, [reconnect and reconcile](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/operations.html#actions) before acting. A repeated request can duplicate an order. To recover a lost PIN or get help, follow the [support instructions](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/settings.html#lock).

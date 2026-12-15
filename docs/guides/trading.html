@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Preview an order and check what the broker received.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Trade Desk &amp; orders · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/trading.html">
 <link rel="icon" href="../assets/lunabot.png">
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,29 +34,29 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Markets &amp; orders</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Market workspace</p>
   <h1>Trade Desk &amp; orders</h1>
   <p class="lead">Preview an order and check what the broker received.</p>
   <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg> Trade Desk</p>
@@ -64,49 +64,86 @@
 <details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#desk">Find the right trading view</a>
 <a href="#market">Preview a market order</a>
 <a href="#pending">Prepare a pending order</a>
-<a href="#preview">Submit and confirm the outcome</a>
+<a href="#preview">Confirm and verify the outcome</a>
 <a href="#manage">Modify or close a trade</a>
 <a href="#scouts">Review proposals and Scouts</a></nav></details>
 <!-- Content -->
 <section id="desk"><h2>Find the right trading view</h2>
-<p> Trade Desk separates <strong>Positions</strong>, <strong>Orders</strong>, <strong>Proposals</strong>, <strong>Scouts</strong> and <strong>Activity</strong>. Open the trading workspace for the chart and manual order ticket.</p><p>Positions are open trades. Orders are pending broker instructions. Proposals and Scouts are trade ideas or requests that have not necessarily reached the broker.</p>
+  <ol>
+    <li>Open <strong>Trade Desk</strong>. Check the account and environment first. Use Paper or Demo to practise.</li>
+    <li>Choose <strong>Review</strong> for proposals, <strong>Open</strong> for current positions, <strong>Closed</strong> for completed trades, <strong>Orders</strong> for requests and pending orders, or <strong>Scouts</strong> for assistant ideas.</li>
+    <li>Filter by market, status or origin. Search by record ID to follow a single request. Clear filters if an expected record is missing.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/trade-queue.png" aria-label="Enlarge screenshot of Trade Desk showing two closed Paper trades and account filters">
+      <img src="../assets/workstation/trade-queue.png" width="1440" height="960" alt="Trade Desk showing two closed Paper trades and account filters" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Closed shows recorded outcomes. Orders shows whether a request is still unresolved.</figcaption>
+  </figure>
 </section>
 <section id="market"><h2>Preview a market order</h2>
-<ol><li>Confirm the account and market. For practice, verify the Paper or Demo label.</li>
- <li>On the <strong>Market</strong> ticket, choose <strong>Buy</strong> or <strong>Sell</strong>.</li>
- <li>Check <strong>Volume · lots</strong>, <strong>Stop loss</strong> and <strong>Take profit</strong>. Review suggested values before accepting them.</li>
- <li>Read Bid, Ask and Spread. Choose <strong>Preview order</strong> to check terms without submitting.</li></ol>
- <p class="note">A chart can show closed candles even when the current quote is missing. If prices are stale, wait for a fresh quote and preview again.</p>
-<figure><a class="image-open" href="../assets/trading-desk-current.png" aria-label="Enlarge screenshot">
-   <img src="../assets/trading-desk-current.png" width="1914" height="962" alt="Demo XAUUSD M5 chart, manual order ticket and empty activity panel" loading="lazy">
-   <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
- </a><figcaption>MT5 Demo. The chart shows historical candles. The quote was unavailable at capture.</figcaption></figure>
+  <ol>
+    <li>Select <strong>Trade</strong> to open the chart and ticket. In <strong>Markets</strong>, choose the exact symbol and check the account again.</li>
+    <li>Choose <strong>Market</strong>, then <strong>Buy</strong> or <strong>Sell</strong>. Read the current bid, ask and spread. If the quote is stale, wait for a fresh price.</li>
+    <li>Check <strong>Volume · lots</strong>, <strong>Stop loss</strong> and <strong>Take profit</strong>. Review any suggested values.</li>
+    <li>Choose <strong>Preview order</strong>. To practise without submitting an order, stop at the preview.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/trade-desk.png" aria-label="Enlarge screenshot of Paper chart and market ticket showing buy, sell and protection fields">
+      <img src="../assets/workstation/trade-desk.png" width="1440" height="960" alt="Paper chart and market ticket showing buy, sell and protection fields" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Paper market prices and a manual order ticket. A chart can remain visible when a quote is stale.</figcaption>
+  </figure>
 </section>
 <section id="pending"><h2>Prepare a pending order</h2>
-<p> Select <strong>Pending</strong>, choose the supported order type, and enter entry price, stop loss, take profit and expiry.</p> <dl> <dt>Buy limit / Sell limit</dt> <dd> A limit order requests a price on the favourable side of the current market. Review the broker’s price rules in the preview. </dd> <dt>Buy stop / Sell stop</dt> <dd> A stop order waits for price to reach the trigger in the order direction. </dd> </dl><p>The broker decides which order types and distances are allowed. A broker-held pending order can fill while LunaBot is closed.</p>
+  <ol>
+    <li>On the ticket choose <strong>Pending</strong>. Check the order type, entry price, stop loss, take profit and broker expiry.</li>
+    <li>For a limit, check the price on the favourable side of the market. For a stop, check the trigger in the direction of the order. Broker rules determine allowed distances and types.</li>
+    <li>Preview the order and read any validation message. Once accepted by the broker, a pending order may fill while LunaBot is closed.</li>
+  </ol>
 </section>
-<section id="preview"><h2>Submit and confirm the outcome</h2>
-<ol><li>Review the account, symbol, side, volume, entry or quote, protection, costs and risk. If rejected, read the reason before correcting the ticket.</li>
- <li>Preview again after changing any term. Submit only if the final terms match your intent.</li>
- <li>Inspect the broker response and confirm the resulting position or pending order.</li></ol>
- <p class="note"><strong>Uncertain result or timeout?</strong> Open the original request in <strong>Activity</strong>, refresh broker records and compare positions and orders in MT5. Do not resubmit while the outcome is unknown. A second order could duplicate the first. <a href="operations.html#actions">Reconnect and reconcile</a>.</p>
+<section id="preview"><h2>Confirm and verify the outcome</h2>
+  <ol>
+    <li>Read the account, symbol, side, volume, price, protection, estimated risk and costs. An expired preview or a change to the terms requires a fresh preview.</li>
+    <li>Select <strong>Confirm and send</strong> only if you intend to submit. The app checks the terms again. A rejection is a reason to inspect the response before changing anything.</li>
+    <li>In <strong>Orders</strong>, open the original request. Look for the resulting open position or pending order. For MT5, compare with the broker record.</li>
+  </ol>
+  <p class="note"><strong>Timed out or unsure?</strong> Check the original request and Activity. <a href="operations.html#actions">Reconnect and reconcile</a> before retrying. A second submission can duplicate the first order.</p>
+  <figure>
+    <a class="image-open" href="../assets/workstation/trade-preview.png" aria-label="Enlarge screenshot of Paper order preview with entry, volume, estimated risk and a time limit">
+      <img src="../assets/workstation/trade-preview.png" width="1440" height="960" alt="Paper order preview with entry, volume, estimated risk and a time limit" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Confirm and send submits the order. The preview itself only displays the proposed terms.</figcaption>
+  </figure>
 </section>
 <section id="manage"><h2>Modify or close a trade</h2>
-<p> Open a position to inspect its current details and available actions. Review any stop-loss, take-profit or management change before confirming it. Local management plans and broker-held SL/TP are separate.</p><p>Open a pending order to inspect, amend or cancel it where supported. Cancellation needs confirmation from the broker. Removing an idea or dismissing an alert does not cancel an order.</p><p>To exit a position, use its close action and confirm the recorded result. Pausing entries does not close existing positions.</p>
+  <ol>
+    <li>Open <strong>Trade Desk → Open</strong> and select the position. Verify the account, symbol, direction and size before changing protection or closing.</li>
+    <li>Review any stop-loss, take-profit or management changes before confirming. A local management plan is separate from a broker-held stop or target.</li>
+    <li>To exit, choose the close action and verify the recorded outcome in <strong>Closed</strong>. Pausing entries leaves open positions in place.</li>
+    <li>For a pending order, use <strong>Orders</strong> to amend or cancel it where supported. Wait for confirmation. Dismissing an idea or alert leaves the order unchanged.</li>
+  </ol>
 </section>
 <section id="scouts"><h2>Review proposals and Scouts</h2>
-<p>Open a proposal to inspect its terms and approve or reject it. Check the broker result after approval. Only a confirmed fill establishes execution.</p><p>A Scout is an assistant’s assessment of a possible setup. Its assessment cannot predict profit. Find active ideas in <strong>Current Scouts</strong> and rejected, expired or closed items in history.</p>
+  <ol>
+    <li>Open <strong>Review</strong> and inspect the proposal, source, protection, risk and expiry. Approve or reject it. If approved, check the broker response and any fill.</li>
+    <li>Open <strong>Scouts</strong> to review ideas from a <a href="connected-apps.html">connected assistant</a>. Read the evidence, missing data and conditions that would invalidate the idea.</li>
+    <li>Check current Scouts for active ideas and history for rejected, expired or closed items. An idea alone cannot confirm that a trade executed.</li>
+  </ol>
 </section>
 <!-- End content -->
 <nav class="pager" aria-label="Previous and next guides">
-  <a href="charts.html"><small>← Previous</small>Charts &amp; markets</a>
-  <a href="reports.html"><small>Next →</small>Trading reports</a>
+  <a href="analysis.html"><small>← Previous</small>Analysis</a>
+  <a href="strategies.html"><small>Next →</small>Set up a strategy</a>
 </nav>
 </main>
 <aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#desk">Find the right trading view</a>
 <a href="#market">Preview a market order</a>
 <a href="#pending">Prepare a pending order</a>
-<a href="#preview">Submit and confirm the outcome</a>
+<a href="#preview">Confirm and verify the outcome</a>
 <a href="#manage">Modify or close a trade</a>
 <a href="#scouts">Review proposals and Scouts</a></nav>
 <a href="settings.html#support">Get support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></aside>
@@ -120,7 +157,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -133,6 +170,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>
