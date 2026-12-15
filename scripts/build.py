@@ -1,10 +1,12 @@
 """Refresh shared HTML around the editable content blocks in docs/. Python 3.10+."""
+import argparse
 from html import escape, unescape
 from pathlib import Path
 import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1] / "docs"
+SITE = "https://emmanuelmmanda.github.io/LunaBot-Desktop/"
 REPO = "https://github.com/EmmanuelMmanda/LunaBot-Desktop"
 START, END = "<!-- Content -->", "<!-- End content -->"
 GROUPS = {
@@ -12,9 +14,12 @@ GROUPS = {
     "Markets & orders": ["charts", "trading", "reports"],
     "Strategies & research": ["strategies", "research", "operations"],
     "Assistants & settings": ["connected-apps", "mcp", "settings"],
+    "Desktop preview": ["analysis", "ai"],
 }
 # Guide heading, task summary, and location in the desktop app.
 GUIDES = {
+    "analysis": ("Analysis workspace", "Preview a market, inspect closed candles and export a chart’s data.", "Analysis"),
+    "ai": ("AI workspace", "Check a model and review a single read-only question.", "AI"),
     "install": ("Install & first launch", "Verify the installer and practise with a Paper account.", "First launch"),
     "mt5": ("Connect MetaTrader 5", "Choose an MT5 terminal and verify your Demo account.", "First launch → MT5 Demo"),
     "overview": ("Overview & monitoring", "Check the account, prices and trading mode.", "Overview"),
@@ -67,7 +72,7 @@ def render(page, title, summary, body, guide=False):
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
 <title>{escape(title)} · LunaBot</title>
-<link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/{'' if current == 'index' else name}">
+<link rel="canonical" href="{SITE}{'' if current == 'index' else name}">
 <link rel="icon" href="{prefix}assets/lunabot.png">
 <link rel="preload" href="{prefix}assets/Figtree-Variable.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{prefix}site.css">
@@ -116,7 +121,7 @@ def render(page, title, summary, body, guide=False):
 </dialog>
 </body>
 </html>"""
-    (ROOT / name).write_text(f"{header}\n{body}\n{footer}\n", encoding="utf-8")
+    return f"{header}\n{body}\n{footer}\n"
 
 
 def menu(active=None):
@@ -139,9 +144,42 @@ def plain(text):
     return " ".join(unescape(re.sub(r"<[^>]+>", " ", text)).split())
 
 
+def markdown_indexes():
+    """Use the same public metadata as the searchable site. Never read a private checkout."""
+    start, end = "<!-- Guide links -->", "<!-- End guide links -->"
+    readme = ROOT.parent / "README.md"
+    existing = readme.read_text(encoding="utf-8")
+    if existing.count(start) != 1 or existing.count(end) != 1:
+        raise ValueError("README.md needs one pair of guide link markers")
+    before, rest = existing.split(start)
+    _, after = rest.split(end)
+    table = ["| Task | Guides |", "| --- | --- |"]
+    guide = ["# LunaBot user guide", "", f"[Browse and search the illustrated guides]({SITE}guide.html)"]
+    for group, slugs in GROUPS.items():
+        links = []
+        guide.extend(["", f"## {group}", ""])
+        for slug in slugs:
+            title, summary, _ = GUIDES[slug]
+            link = f"[{title}]({SITE}guides/{slug}.html)"
+            links.append(link)
+            guide.append(f"- {link} — {summary}")
+        table.append(f"| {group} | {' · '.join(links)} |")
+    guide.extend([
+        "", "Preview screens use simulated Paper accounts. Check your installed version before following those guides.", "",
+        f"[Windows releases]({REPO}/releases/latest) · [Product limits](PRODUCT-LIMITS.md) · [Support]({SITE}guides/settings.html#support)", ""
+    ])
+    return {
+        readme: before + start + "\n" + "\n".join(table) + "\n" + end + after,
+        ROOT / "WORKSTATION-GUIDE.md": "\n".join(guide),
+    }
+
+
 def build():
+    output = markdown_indexes()
     index = []
     order = [slug for group in GROUPS.values() for slug in group]
+    if sorted(order) != sorted(GUIDES):
+        raise ValueError("Each guide must belong to exactly one navigation group")
     for position, slug in enumerate(order):
         title, summary, location = GUIDES[slug]
         group = next(key for key, items in GROUPS.items() if slug in items)
@@ -154,7 +192,8 @@ def build():
             topics.append([anchor, heading, plain(body)])
         if len(topics) != article.count("<section") or not topics:
             raise ValueError(f"Every guide section in {slug} needs an id and h2")
-        index.append(dict(slug=slug, title=title, summary=summary, topics=topics))
+        search_title = f"{title} · Preview" if group == "Desktop preview" else title
+        index.append(dict(slug=slug, title=search_title, summary=summary, topics=topics))
         toc = "\n".join(links)
         previous = order[position-1] if position else None
         following = order[position+1] if position+1 < len(order) else None
@@ -181,14 +220,27 @@ def build():
 <aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections">{toc}</nav>
 <a href="settings.html#support">Get support {icon('arrow', '../')}</a></aside>
 </div>"""
-        render(slug, title, summary, body, guide=True)
-    (ROOT / "search.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        output[ROOT / f"guides/{slug}.html"] = render(slug, search_title, summary, body, guide=True)
+    output[ROOT / "search.json"] = json.dumps(index, ensure_ascii=False, indent=2) + "\n"
     for page, (title, summary) in PAGES.items():
         body = f"{START}\n{content(page+'.html')}\n{END}"
         if page == "guide":
             body = f'<main id="main" class="guide-hub wrap">\n{body}\n<div class="directory">{menu()}</div>\n</main>'
-        render(page, title, summary, body)
+        output[ROOT / f"{page}.html"] = render(page, title, summary, body)
+    return output
 
 
 if __name__ == "__main__":
-    build()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Fail on stale files without writing")
+    args = parser.parse_args()
+    changed = []
+    for path, expected in build().items():
+        if path.is_file() and path.read_text(encoding="utf-8") == expected:
+            continue
+        changed.append(str(path.relative_to(ROOT.parent)))
+        if not args.check:
+            path.write_text(expected, encoding="utf-8")
+    if args.check and changed:
+        raise SystemExit("Run python scripts/build.py to refresh " + ", ".join(changed))
+    print(f"Updated {len(changed)} files." if changed else "Guide pages, index and repository links are in sync.")

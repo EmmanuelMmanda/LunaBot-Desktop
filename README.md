@@ -16,13 +16,15 @@ Get the Windows x64 [setup EXE](https://emmanuelmmanda.github.io/LunaBot-Desktop
 
 ## Get started
 
+<!-- Guide links -->
 | Task | Guides |
 | --- | --- |
-| First session | [Paper practice](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/install.html#paper) · [Connect MT5](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mt5.html) · [Check monitoring](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/overview.html) |
-| Markets and orders | [Charts](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/charts.html) · [Trade Desk](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/trading.html) · [Reports](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/reports.html) |
-| Strategy testing | [Save a draft](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/strategies.html) · [Run a backtest](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/research.html) |
-| AI assistants | [Interactive examples](https://emmanuelmmanda.github.io/LunaBot-Desktop/mcp.html) · [Connected apps](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/connected-apps.html) · [MCP requests](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mcp.html) |
-| Troubleshooting | [Operations](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/operations.html) · [Settings and support](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/settings.html) |
+| Getting started | [Install & first launch](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/install.html) · [Connect MetaTrader 5](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mt5.html) · [Overview & monitoring](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/overview.html) |
+| Markets & orders | [Charts & markets](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/charts.html) · [Trade Desk & orders](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/trading.html) · [Trading reports](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/reports.html) |
+| Strategies & research | [Set up a strategy](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/strategies.html) · [Research & backtests](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/research.html) · [Operations](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/operations.html) |
+| Assistants & settings | [Connected apps](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/connected-apps.html) · [Use an MCP assistant](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mcp.html) · [Settings & support](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/settings.html) |
+| Desktop preview | [Analysis workspace](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/analysis.html) · [AI workspace](https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/ai.html) |
+<!-- End guide links -->
 
 Some screenshots and guided setup options come from preview builds. Check your installed version against the [release notes](https://emmanuelmmanda.github.io/LunaBot-Desktop/releases.html). Trading involves risk. Paper and historical results cannot predict future returns.
 

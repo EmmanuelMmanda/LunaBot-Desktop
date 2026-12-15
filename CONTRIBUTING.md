@@ -26,3 +26,9 @@ python -m http.server 8964 --bind 127.0.0.1 --directory docs
 ```
 
 Review at http://127.0.0.1:8964/ and commit the refreshed HTML and search index together. Pages serves the checked-in files directly. Static links and articles work without JavaScript. Search loads a same-origin index on demand and keeps queries in memory. Only the download page queries GitHub’s latest stable release API. Verify that the EXE and ZIP match the release tag and repository path. Test missing assets, service errors and prereleases with mocked responses before publishing. To roll back a website change, revert its reviewed commit through the normal branch flow and recheck links. Never move release tags.
+
+### Documentation checks
+
+Run `python scripts/build.py --check` to compare generated files without changing them. A normal build refreshes the site navigation, search index, README guide table and `docs/WORKSTATION-GUIDE.md` together. Edit the shared guide names, summaries and groups in `scripts/build.py`. Keep new features in the Desktop preview group until the corresponding public installer has been verified.
+
+The Check public documentation workflow runs on pull requests, pushes to develop and manual checks. The Pages workflow calls the same checks before deployment from main. The worker reads only this public repository. It cannot inspect a private application build or determine that a feature shipped. Add reviewed public content and synthetic screenshots here when the app changes. A failed check blocks the deployment and lists the files to refresh.

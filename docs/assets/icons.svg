@@ -20,4 +20,6 @@
   <symbol id="expand" viewBox="0 0 24 24"><path d="M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6"/></symbol>
   <symbol id="windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z"/></symbol>
   <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="analysis" viewBox="0 0 24 24"><path d="M5 2v4m0 9v4m7-14v6m0 8v3m7-20v2m0 8v6M3 6h4v9H3zm7 5h4v8h-4zm7-7h4v8h-4z"/></symbol>
+  <symbol id="ai" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 3V6a2 2 0 0 1 2-2ZM8 9h8m-8 4h4"/></symbol>
 </svg>

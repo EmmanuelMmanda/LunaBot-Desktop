@@ -123,7 +123,7 @@
       [
         "chart",
         "Open and arrange charts",
-        "Open Overview → Charts . Select a symbol and timeframe. Choose the available one-, two- or four-chart layout. Set each panel’s market and timeframe. Use the chart controls to move, zoom or reset the view. Check the chart’s displayed candle range. A chart can show a limited part of the available history. Paper chart with simulated prices."
+        "If your build includes the desktop preview, open Analysis to inspect candles, strategy evidence and exported data. Open Overview → Charts . Select a symbol and timeframe. Choose the available one-, two- or four-chart layout. Set each panel’s market and timeframe. Use the chart controls to move, zoom or reset the view. Check the chart’s displayed candle range. A chart can show a limited part of the available history. Paper chart with simulated prices."
       ],
       [
         "prices",
@@ -445,6 +445,60 @@
         "support",
         "Get help",
         "Check Setup status for connection issues and Audit trail for recorded actions. Include your LunaBot and Windows versions and steps to reproduce. Email luneya17@gmail.com for private support or report a public issue . Remove account details, passwords, PINs, tokens and private logs from screenshots and messages."
+      ]
+    ]
+  },
+  {
+    "slug": "analysis",
+    "title": "Analysis workspace · Preview",
+    "summary": "Preview a market, inspect closed candles and export a chart’s data.",
+    "topics": [
+      [
+        "market",
+        "Choose a market and timeframe",
+        "This preview uses a synthetic Paper account. If your build has no Analysis tab, use Overview → Charts . The standard download excludes preview builds. Check the account in the top bar. Open Analysis and select Markets to show the watchlist. Pick the exact broker symbol. If it’s missing, add a watched market . Choose a timeframe above the chart. For example, H1 shows hourly candles. Use the arrows to move through history, the plus and minus buttons to zoom, or Latest to reset the view. Analysis preview · Synthetic EURUSD history in Paper. No current quote was available."
+      ],
+      [
+        "inspect",
+        "Inspect a closed candle",
+        "Select a candle and open Inspector → Properties to see its time, open, high, low, close and ticks. Use Chart layers to show or hide moving averages and tick volume. For a table of visible bars, open Activity → Candles . No quote means a current bid and ask are unavailable. Historical candles can still appear. Check Evidence for the source, last history read, quote time and gaps. After a failed refresh, the chart may still show cached data."
+      ],
+      [
+        "evidence",
+        "Trace a signal or execution",
+        "Enable Signals and Executions . Triangles mark proposals and diamonds mark recorded deals. Check Activity → Timeline for events outside the closed history or with unverified clock alignment. In Evidence , look for the matching strategy version, last evaluation and reason. Open Risk for modeled exposure and account limits. Price gaps, fees and slippage can increase the actual loss."
+      ],
+      [
+        "save",
+        "Save a view or export candles",
+        "Choose Save under Saved analyses to save or replace the timeframe, zoom and layers for this market. Use Reset layout to restore the arrangement of panels. Review the visible time range before selecting CSV . The file contains the visible candles and indicators. Account activity stays out of this export. To inspect an order, go to Trade Desk ."
+      ]
+    ]
+  },
+  {
+    "slug": "ai",
+    "title": "AI workspace · Preview",
+    "summary": "Check a model and review a single read-only question.",
+    "topics": [
+      [
+        "provider",
+        "Choose a provider",
+        "The built-in AI workspace is a read-only desktop preview. It cannot place orders or change settings. For a separate assistant with account permissions, use Connected apps . Open AI , confirm the selected Paper account and choose a connection in Provider . Local · OpenAI compatible Start a trusted model server on this computer that supports Chat Completions. Enter its port and exact model ID. A local server may log or forward requests. OpenAI In the Windows desktop app, enter your API key in the dedicated field and select Save key . Enter a model ID available to your API account. Usage may incur charges. AI preview · Local provider setup in Paper. Use your own server’s port and model ID."
+      ],
+      [
+        "check",
+        "Check model access",
+        "Choose Check model . This looks up the model with your provider. The question and account details stay in LunaBot during this check. If access fails or expires, check the connection, port or key and exact model ID before trying again. A successful lookup confirms that the provider lists the model. A later request can still fail."
+      ],
+      [
+        "review",
+        "Review what you’re sharing",
+        "Enter a question, such as “What should I check before interpreting a backtest?” Leave credentials and identifying details out. Leave account context off for a general question. To ask about this account, select Include this account’s risk settings once . Check the environment, account mode and three risk percentages. Select Review question . Check the destination, model and text. Expand View exact question data to inspect the request. Choose Edit to change it. Only when ready, select Send once . If the review expires, review the question again. AI preview · The local destination and risk settings are examples. No broker account or paid provider was used."
+      ],
+      [
+        "answer",
+        "Verify and clear the answer",
+        "Check the response against your saved settings and Analysis evidence . The model can make mistakes. Each question stands alone. If a request times out, check the provider before sending again. Choose Clear answer or leave the workspace to clear the displayed response. The provider may retain its own records. Remove key clears a saved OpenAI key from LunaBot. Revoke it with the provider to disable it there too."
       ]
     ]
   }
