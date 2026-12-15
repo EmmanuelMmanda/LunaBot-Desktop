@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Save a draft, set limits and investigate skipped entries.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Set up a strategy · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/strategies.html">
 <link rel="icon" href="../assets/lunabot.png">
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,80 +34,151 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Strategies &amp; research</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Strategy testing</p>
   <h1>Set up a strategy</h1>
   <p class="lead">Save a draft, set limits and investigate skipped entries.</p>
   <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg> Strategies → Add strategy</p>
 </header>
-<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#choose">Choose or import a strategy</a>
-<a href="#builder">Save a draft</a>
+<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#choose">Choose a strategy</a>
+<a href="#import">Import an existing definition</a>
+<a href="#builder">Set the market and parameters</a>
 <a href="#filters">Choose filters deliberately</a>
-<a href="#activate">Activate and monitor</a>
-<a href="#edit">Edit, test or archive</a>
-<a href="#no-trade">Check why a strategy is waiting</a></nav></details>
+<a href="#save">Set limits and save an inactive draft</a>
+<a href="#test">Run a backtest before activation</a>
+<a href="#activate">Activate and monitor on Demo</a>
+<a href="#forward">Compare forward tests</a>
+<a href="#edit">Edit, investigate or archive</a>
+<a href="#no-trade">Find out why a strategy is waiting</a></nav></details>
 <!-- Content -->
-<section id="choose"><h2>Choose or import a strategy</h2>
-<p>In <strong>Strategies</strong>, choose <strong>Add strategy</strong> or open <strong>Library</strong> for an available recipe. Use <strong>Import JSON</strong> for supported definitions. Imported strategies start disabled and inherit the account mode.</p>
+<section id="choose"><h2>Choose a strategy</h2>
+  <ol>
+    <li>Select a Paper or Demo account. Open <strong>Strategies → Library</strong>. A definition contains the rules. A deployment applies a version of those rules to one account.</li>
+    <li>Use <strong>Search definitions</strong> to narrow the list by name, market or timeframe. Check the source and qualification columns.</li>
+    <li>Open <strong>Details</strong> and read the entry, exit and protection rules. A built-in strategy can still be unqualified for your market.</li>
+    <li>Select <strong>Create draft</strong> for the definition you want to test. You can also start from <strong>Deployments → Add strategy</strong>.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/strategy-library.png" aria-label="Enlarge screenshot of Strategy library listing market, timeframe, source and qualification">
+      <img src="../assets/workstation/strategy-library.png" width="1440" height="960" alt="Strategy library listing market, timeframe, source and qualification" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Start with one definition. You can compare versions after testing.</figcaption>
+  </figure>
 </section>
-<section id="builder"><h2>Save a draft</h2>
-<ol>
- <li><strong>Market.</strong> Select the exact symbol and timeframe.</li>
- <li><strong>Parameters.</strong> Review each rule for this strategy type.</li>
- <li><strong>Filters.</strong> Add the entry restrictions you intend to use.</li>
- <li><strong>Risk &amp; execution.</strong> Review allocation, spread limit, minimum reward/risk and execution mode.</li>
- <li><strong>Review.</strong> Name the strategy, save and check its enabled state. Leave it disabled while testing.</li>
-</ol><p>Saving also registers that market for the account.</p>
-<figure><a class="image-open" href="../assets/strategy-parameters.jpg" aria-label="Enlarge screenshot">
-   <img src="../assets/strategy-parameters.jpg" width="1440" height="923" alt="Parameters in the five-step strategy builder" loading="lazy">
-   <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
- </a><figcaption>Example settings in a local test profile.</figcaption></figure>
+<section id="import"><h2>Import an existing definition</h2>
+  <ol>
+    <li>In <strong>Strategies → Deployments</strong>, select <strong>Import JSON</strong>. Read <strong>Required structure</strong> before importing.</li>
+    <li>Use a single JSON object in the supported format. Keep credentials, account details and executable code out of the file.</li>
+    <li>Check the market and every rule in the builder. Fix any validation errors before saving. Imported strategies start disabled.</li>
+  </ol>
+</section>
+<section id="builder"><h2>Set the market and parameters</h2>
+  <ol>
+    <li>In <strong>Market</strong>, select the exact broker symbol, including its suffix, and the timeframe. A five-minute strategy needs M5 history even if your chart shows H1.</li>
+    <li>In <strong>Parameters</strong>, read the allowed ranges under each field. Review the indicator periods, stop-loss method and target rule for your definition.</li>
+    <li>For a first comparison, keep the defaults and record them. Change one parameter at a time in later tests to make the difference easier to explain.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/strategy-builder.png" aria-label="Enlarge screenshot of Strategy builder with period, stop-loss and reward-to-risk fields">
+      <img src="../assets/workstation/strategy-builder.png" width="1440" height="960" alt="Strategy builder with period, stop-loss and reward-to-risk fields" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>The fields depend on the chosen definition. The ranges show what the builder accepts.</figcaption>
+  </figure>
 </section>
 <section id="filters"><h2>Choose filters deliberately</h2>
-<dl><dt>Session window</dt><dd>Choose start/end times, weekdays and the timezone for that trading window.</dd><dt>Quote freshness / spread</dt><dd>Reject entries when a quote is stale or the spread exceeds your limit.</dd><dt>Cooldown / frequency</dt><dd>Limit how often the strategy version can create new entries.</dd><dt>News blackout</dt><dd>Block entries around selected economic releases during monitoring. This calendar filter is not applied to historical backtest replay.</dd></dl><p>Without filters, signal rules and account checks still apply. A candle can close without producing a trade.</p>
+  <p>Open <strong>Filters</strong>. Turn on only the checks you understand. Each enabled check can prevent a new entry.</p>
+  <dl>
+    <dt>Session</dt><dd>Set the trading days, start, end and session timezone. The display timezone is independent.</dd>
+    <dt>Quote quality</dt><dd>Review maximum quote age in milliseconds and spread in broker points. Point size varies by market.</dd>
+    <dt>Frequency</dt><dd>Choose the cooldown between entries and a maximum number of entries in a rolling window.</dd>
+    <dt>News</dt><dd>Check impact levels and the minutes before and after an event. This monitoring filter is outside the historical replay.</dd>
+  </dl>
 </section>
-<section id="activate"><h2>Activate and monitor</h2>
-<p>Review the saved market, timeframe, version and risk settings. Check the <a href="overview.html#modes">account mode</a>. <strong>Inherit</strong> uses that mode. Account permissions and limits still apply.</p><p>When ready, activate, confirm the mode and start monitoring. Read the latest activity to verify evaluation. Automatic mode can submit eligible orders.</p>
+<section id="save"><h2>Set limits and save an inactive draft</h2>
+  <ol>
+    <li>In <strong>Risk &amp; execution</strong>, check the risk allocation percentage, minimum reward relative to risk after costs, and maximum spread in broker points. The <a href="settings.html#risk">account limits</a> still apply.</li>
+    <li>Choose the <strong>Execution policy</strong>. Inherit follows the account policy. Use observation for a first test. Review and automatic entry have different approval requirements.</li>
+    <li>Under <strong>Review and create</strong>, enter a recognisable <strong>Deployment label</strong>. Check the account, symbol, timeframe, parameters and filters.</li>
+    <li>Leave <strong>Enable this deployment for monitoring</strong> unchecked. Choose <strong>Create strategy</strong>. Return to <strong>Deployments</strong> and confirm the saved version is inactive.</li>
+  </ol>
 </section>
-<section id="edit"><h2>Edit, test or archive</h2>
-<p>Open a strategy and select <strong>Edit</strong> to return to the builder. Review all five steps before saving. Keep the version in mind when comparing research and trading results.</p><p>Run a <a href="research.html">backtest</a> to inspect historical behaviour. <strong>Forward Test</strong> shows observations collected over actual elapsed time.</p><p>Archiving disables the strategy and preserves its history. Restoring an archived strategy leaves it disabled until you review and activate it.</p>
+<section id="test"><h2>Run a backtest before activation</h2>
+  <ol>
+    <li>Open <strong>Strategies → Deployments</strong> and choose <strong>Backtest</strong> beside the deployment. Alternatively, open <strong>Research → New backtest</strong>.</li>
+    <li>Confirm the version and bar count, enter realistic costs, then <a href="research.html#first">run the test</a>. No activation is required.</li>
+    <li>Read the scored period, trade count, drawdown and cost assumptions. Check how results change on a later period or with higher costs. Historical results cannot predict future returns.</li>
+  </ol>
 </section>
-<section id="no-trade"><h2>Check why a strategy is waiting</h2>
-<ol><li>Open the strategy and read the latest activity. A valid <strong>no signal</strong> result needs no repair.</li><li>Check monitoring, enabled state and account mode. Observe only does not submit entries.</li><li>Verify the symbol, quote freshness and enough closed candles for warm-up.</li><li>Check the session timezone, spread, news settings and account limits before changing rules.</li></ol>
+<section id="activate"><h2>Activate and monitor on Demo</h2>
+  <ol>
+    <li>Check the Demo label and the <a href="overview.html#modes">account trading mode</a>. If you created the draft on Paper, configure and test it on the intended Demo account first.</li>
+    <li>In <strong>Deployments</strong>, choose <strong>Activate</strong>. Select <strong>Observe only</strong> to follow evaluations or <strong>Review &amp; approve</strong> to inspect eligible proposals yourself.</li>
+    <li>Choose <strong>Automatic</strong> only if you intend to allow order submission without another approval. Review its confirmation, account policy and startup settings.</li>
+    <li>Confirm activation. Check the effective mode and monitoring status. Use <strong>Start</strong> if monitoring is paused and you are ready. Review the latest evaluation before leaving the desk.</li>
+  </ol>
+</section>
+<section id="forward"><h2>Compare forward tests</h2>
+  <ol>
+    <li>Open <strong>Strategies → Forward Test</strong> after completed trades have been recorded on Demo.</li>
+    <li>Match the deployment version to the backtest. Compare completed trades and net results for that same version. Open trades do not supply a final outcome.</li>
+    <li>Check differences in dates, fills and costs. If there are no completed Demo trades yet, return after more observations.</li>
+  </ol>
+</section>
+<section id="edit"><h2>Edit, investigate or archive</h2>
+  <ol>
+    <li>In <strong>Deployments</strong>, open the strategy name. Review <strong>Overview</strong>, <strong>Rules</strong>, <strong>Activity</strong> and <strong>Research</strong>. Use <strong>Investigate</strong> to examine a specific event.</li>
+    <li>Choose <strong>Edit deployment</strong> and review all five steps. <strong>Save new version</strong> expires older proposals and leaves existing stops and targets unchanged.</li>
+    <li>Review the version history and repeat the backtest for the new version. Confirm its mode and status before allowing entries.</li>
+    <li>Use <strong>Deactivate</strong> to stop new strategy entries. Check open positions and pending orders separately. Archive unused deployments and restore them if needed.</li>
+  </ol>
+</section>
+<section id="no-trade"><h2>Find out why a strategy is waiting</h2>
+  <ol>
+    <li>Read the latest evaluation and the strategy’s <strong>Activity</strong>. Confirm that the deployment is active and the selected account is monitoring.</li>
+    <li>Check the exact symbol, quote time and available closed bars. Indicators may still need candles to warm up.</li>
+    <li>Compare the latest reason with the session, spread, cooldown and account risk limits. Wait for missing data to refresh before changing any rule.</li>
+    <li>Check <a href="trading.html#scouts">Trade Desk → Review</a> for proposals awaiting a decision and <strong>Orders</strong> for existing requests.</li>
+  </ol>
 </section>
 <!-- End content -->
 <nav class="pager" aria-label="Previous and next guides">
-  <a href="reports.html"><small>← Previous</small>Trading reports</a>
+  <a href="trading.html"><small>← Previous</small>Trade Desk &amp; orders</a>
   <a href="research.html"><small>Next →</small>Research &amp; backtests</a>
 </nav>
 </main>
-<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#choose">Choose or import a strategy</a>
-<a href="#builder">Save a draft</a>
+<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#choose">Choose a strategy</a>
+<a href="#import">Import an existing definition</a>
+<a href="#builder">Set the market and parameters</a>
 <a href="#filters">Choose filters deliberately</a>
-<a href="#activate">Activate and monitor</a>
-<a href="#edit">Edit, test or archive</a>
-<a href="#no-trade">Check why a strategy is waiting</a></nav>
+<a href="#save">Set limits and save an inactive draft</a>
+<a href="#test">Run a backtest before activation</a>
+<a href="#activate">Activate and monitor on Demo</a>
+<a href="#forward">Compare forward tests</a>
+<a href="#edit">Edit, investigate or archive</a>
+<a href="#no-trade">Find out why a strategy is waiting</a></nav>
 <a href="settings.html#support">Get support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></aside>
 </div>
 <footer class="site-footer">
@@ -119,7 +190,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -132,6 +203,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

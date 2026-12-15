@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Verify the installer and practise with a Paper account.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Install &amp; first launch · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/install.html">
 <link rel="icon" href="../assets/lunabot.png">
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,24 +34,24 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
@@ -71,27 +71,36 @@
 <a href="#ready">Before your first session</a></nav></details>
 <!-- Content -->
 <section id="download"><h2>Download and verify the file</h2>
-<ol>
-  <li>Open the <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/latest">latest stable release</a>. Download the Windows x64 setup EXE and <code>SHA256SUMS.txt</code>. If you prefer the installer ZIP, use its own checksum.</li>
-  <li>In the download folder, open PowerShell. Substitute the actual filename inside the quotes.</li>
-</ol>
-<pre><code>Get-FileHash -LiteralPath ".&#92;LunaBot_VERSION_x64-setup.exe" -Algorithm SHA256</code></pre>
-<p>Match all 64 characters against the line for that filename. Stop if the checksums differ or the file is missing from the list. For ZIP, choose <strong>Extract all</strong> and verify the extracted EXE too.</p>
-<p class="note">The documented installer is unsigned. A SHA-256 match checks file integrity. It cannot prove publisher identity. Run setup only if you trust the source. <a href="../releases.html#update">Updating an existing installation?</a></p>
+  <div class="actions"><!-- Installer --><a class="button" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg>Download for Windows</a><!-- End installer --></div>
+  <p>The Windows x64 installer is unsigned. A matching checksum verifies the file’s contents. It cannot prove the identity of its publisher.</p>
+  <ol>
+    <li>Save the EXE. Open <a href="../SHA256SUMS.txt">the published checksums</a> and locate the line for <strong>LunaBot_0.2.5_x64-setup.exe</strong>.</li>
+    <li>In your download folder, open PowerShell and run the command below.</li>
+    <li>Compare all 64 characters of the hash, ignoring capitalisation. Stop if the line is missing or any character differs.</li>
+    <li>If the hash matches and you trust the source, open the installer and follow the prompts. <a href="../releases.html#update">Back up your data before upgrading</a>.</li>
+  </ol>
+  <pre><code>Get-FileHash -LiteralPath ".&#92;LunaBot_0.2.5_x64-setup.exe" -Algorithm SHA256</code></pre>
 </section>
 <section id="smartscreen"><h2>If Windows SmartScreen appears</h2>
 <p>Select <strong>More info</strong> to inspect the app and publisher. Keep SmartScreen enabled. If in doubt, choose <strong>Don’t run</strong> and <a href="settings.html#support">contact support</a> with a redacted screenshot.</p>
 </section>
 <section id="welcome"><h2>Set your profile</h2>
-<p>Choose Light, Dark or System. Use <strong>Continue</strong> to step through the tour. On <strong>Your profile</strong>, enter a display name and choose your display timezone, then select <strong>Save &amp; continue</strong>.</p><p>Charts, reports and activity use this timezone. A strategy’s session filter has its own timezone.</p>
-<figure><a class="image-open" href="../assets/setup-welcome.jpg" aria-label="Enlarge screenshot">
-   <img src="../assets/setup-welcome.jpg" width="1440" height="980" alt="First-launch welcome screen with appearance options" loading="lazy">
-   <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
- </a><figcaption>Welcome tour in the demonstration profile.</figcaption></figure>
+  <p>The screenshots show the new desktop preview. Setup options may differ in the <a href="../releases.html">public release</a>.</p>
+  <ol>
+    <li>Open LunaBot. Choose <strong>Light</strong>, <strong>Dark</strong> or <strong>System</strong> for the appearance.</li>
+    <li>Choose <strong>Explore LunaBot</strong> to see the tour and use <strong>Continue</strong> to move through it. To go straight to setup, select <strong>Set up my account</strong>.</li>
+    <li>On <strong>Your profile</strong>, enter a display name, select the timezone for charts and reports, then choose <strong>Save &amp; continue</strong>.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/install-welcome.png" aria-label="Enlarge screenshot of LunaBot welcome screen with appearance and setup choices">
+      <img src="../assets/workstation/install-welcome.png" width="1440" height="960" alt="LunaBot welcome screen with appearance and setup choices" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Choose the tour or go directly to account setup.</figcaption>
+  </figure>
 </section>
 <section id="trial"><h2>Check your trial expiry</h2>
-<p>In the <a href="../releases.html#preview">1.1.0-rc.5 preview</a>, new trials default to <strong>three calendar months</strong>. The offline trial starts when you first open LunaBot. For example, a trial starting on January 31 ends on April 30 at the same UTC time.</p>
-<p>Open <strong>Settings → About</strong> to see your actual expiry. Existing trials keep their recorded dates. An issued licence may specify a different term. The current public download may be an earlier version.</p>
+  <p>Open <strong>Profile → Licence details</strong> or <strong>Settings → About</strong> to check your actual expiry. In preview 1.1.0-rc.5, the default offline trial for a new installation starts on first open and lasts three calendar months. Existing trials keep their recorded dates. Issued licences may have different terms.</p>
 </section>
 <section id="account"><h2>Choose an account</h2>
 <dl>
@@ -99,12 +108,26 @@
   <dt>MT5 Demo</dt><dd>Use a practice account from your broker and a separate MetaTrader 5 terminal.</dd>
   <dt>MT5 Live</dt><dd>Real funds are at risk. Live trading requires separate activation and account permissions.</dd>
 </dl><p>Select your environment, then <strong>Set up account</strong>.</p>
+  <figure>
+    <a class="image-open" href="../assets/workstation/install-environment.png" aria-label="Enlarge screenshot of Environment choices for Paper, MT5 Demo and MT5 Live">
+      <img src="../assets/workstation/install-environment.png" width="1440" height="960" alt="Environment choices for Paper, MT5 Demo and MT5 Live" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Select Paper to practise without a broker login.</figcaption>
+  </figure>
 </section>
 <section id="paper"><h2>Create a Paper account</h2>
 <ol><li>Choose <strong>Paper simulator</strong>.</li><li>Name the account and set a starting balance.</li><li>Select <strong>Create simulator</strong>. In <strong>Overview</strong>, confirm the label reads <strong>PAPER</strong> and check the balance.</li></ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/paper-setup.png" aria-label="Enlarge screenshot of Paper setup form with an account name and starting balance">
+      <img src="../assets/workstation/paper-setup.png" width="1440" height="960" alt="Paper setup form with an account name and starting balance" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>The simulator uses practice funds and prices.</figcaption>
+  </figure>
 </section>
 <section id="mt5"><h2>Connect a broker account</h2>
-<p>For Demo, <a href="mt5.html">connect the terminal</a> and verify your login, server and account type. Some builds can prepare a separate terminal for you. Check <a href="../releases.html#preview">version differences</a> if your setup looks different.</p>
+  <p>Choose <strong>MT5 Demo</strong> and follow the <a href="mt5.html">MetaTrader 5 setup guide</a> to prepare a separate terminal, sign in and verify the broker, server and environment.</p>
 </section>
 <section id="ready"><h2>Before your first session</h2>
 <p>Confirm the account in the top bar, review <a href="settings.html#risk">risk limits</a>, then choose <strong>Observe only</strong> while learning. Check the markets you follow before you <a href="overview.html#pause">start monitoring</a>.</p>
@@ -134,7 +157,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -147,6 +170,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

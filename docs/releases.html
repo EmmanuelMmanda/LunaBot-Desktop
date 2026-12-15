@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Review LunaBot desktop releases, verify a Windows installer and plan an update.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Releases · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/releases.html">
 <link rel="icon" href="assets/lunabot.png">
@@ -21,49 +21,51 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="index.html">Product</a><a href="guide.html">User guide</a><a href="mcp.html">AI assistants</a><a href="releases.html" aria-current="page">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="index.html">Overview</a><a href="guide.html">User guide</a><a href="mcp.html">AI &amp; MCP</a><a href="releases.html" aria-current="page">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="download.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#install"/></svg><span>Download</span></a>
+
   </div>
 </header>
 <!-- Content -->
 <main id="main" class="article standalone wrap">
   <header class="article-header">
-    <p class="eyebrow">Windows x64</p>
-    <h1>Releases</h1>
-    <p class="lead">Download the latest stable installer from GitHub. Match the version on the file to its release notes before updating.</p>
-    <div class="actions">
-      <a class="button" href="download.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#install"/></svg>Download for Windows</a>
-      <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/latest">Latest files & checksums ↗</a>
-    </div>
+    <p class="eyebrow">Windows x64 · Stable release</p>
+    <h1>LunaBot 0.2.5</h1>
+    <p class="lead">Check why a strategy is waiting and choose how to handle its next signal.</p>
+    <div class="actions"><!-- Installer --><a class="button" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg>Download for Windows</a><!-- End installer --><a href="guides/install.html#download">Installation guide →</a></div>
+    <small>EXE · 242 MB · Unsigned installer</small>
   </header>
+  <section id="desktop">
+    <h2>What changed</h2>
+    <p><strong>Market data.</strong> A connected terminal can still have stale quotes. LunaBot blocks new entries when prices are missing or stale. The strategy’s latest check shows whether it needs more candles or time to warm up.</p>
+    <p id="research"><strong>Execution.</strong> Choose Observe, Review or Automatic when activating a strategy. Automatic requires confirmation. Account limits and duplicate proposal checks still apply.</p>
+    <p id="acceptance"><a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/tag/v0.2.5">Read the release notes on GitHub ↗</a></p>
+  </section>
   <section id="signature">
     <h2>Verify the installer</h2>
-    <p>The 0.2.5 installer is <strong>unsigned</strong>. Its release includes an EXE, an installer ZIP, a manifest and SHA-256 checksums. Each download has a different hash. GitHub’s source archives contain only this public site and documentation.</p>
-    <p>Follow the <a href="guides/install.html#download">PowerShell verification steps</a>. A checksum checks file integrity. It cannot verify publisher identity. Keep Windows protections enabled.</p>
+    <p>Before opening the EXE, <a href="guides/install.html#download">calculate its SHA-256</a> and compare it with <a href="SHA256SUMS.txt">the published checksums</a>. The <a href="LunaBot_0.2.5_release-manifest.json">release manifest</a> also lists the filename and file size.</p>
+    <p>The installer is unsigned. A matching checksum confirms file integrity but cannot verify the publisher. Keep Windows security protections enabled.</p>
   </section>
   <section id="update">
     <h2>Update an existing installation</h2>
     <ol>
-      <li>Back up your local database and keep the installer for your current version.</li>
+      <li>Back up your local database and keep your current installer.</li>
       <li>Review positions and pending orders. Closing LunaBot interrupts local management. Broker-held trades can remain open.</li>
-      <li>Close LunaBot and run the verified setup file. Extract the ZIP first if you chose that format.</li>
-      <li>Reopen LunaBot. Check the account, reconcile broker records and confirm price freshness before resuming monitoring.</li>
+      <li>Close LunaBot, run the verified installer and follow the wizard.</li>
+      <li>Reopen LunaBot. Match the account, reconcile broker records and check for fresh prices before resuming monitoring.</li>
     </ol>
-    <p class="note">For recovery, restore a compatible backup to a separate location and reconcile before reconnecting. Keep the original data intact. Never open an upgraded database in an older engine.</p>
-  </section>
-  <section id="desktop">
-    <h2>What changed in 0.2.5</h2>
-    <p><strong>Monitoring.</strong> A connected terminal can have stale quotes. New entries stay blocked if prices are missing or stale. Strategy details show the latest check, including warm-up and missing candles.</p>
-    <p id="research"><strong>Activation.</strong> Choose Observe, Review or Automatic. Automatic requires confirmation. Account limits and duplicate proposal checks still apply.</p>
-    <p id="acceptance"><strong>Test coverage.</strong> The release notes record focused feed and activation checks, isolated Paper tests and four unresolved UI assertions. Live trading and compatibility with every broker remain unverified.</p>
-    <p><a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/tag/v0.2.5">0.2.5 release & assets ↗</a> · <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases">All versions ↗</a></p>
+    <p class="note">For recovery, restore a compatible backup to a separate location. Keep the original data until you’ve checked the restored records. Never open an upgraded database in an older engine.</p>
   </section>
   <section id="preview">
-    <h2>Preview features</h2>
-    <p>Some guide screenshots show a 1.0.1 release candidate, including guided terminal setup and strategy research. Availability depends on your installed version. The standard download excludes prereleases.</p>
-    <p>The <a href="guides/analysis.html">Analysis workspace</a> and <a href="guides/ai.html">read-only AI workspace</a> guides show a separate desktop preview with simulated Paper data. Check your version before following either guide.</p>
+    <h2>Why your screen may look different</h2>
+    <p>The illustrated guides show the newer desktop layout with simulated accounts. Features such as <a href="guides/analysis.html">Analysis</a> and <a href="guides/ai.html">AI Chat</a> are previews. They aren’t included in the 0.2.5 installer.</p>
+    <p>Open <strong>Settings → About</strong> to check your installed version and licence expiry. Existing trials keep their recorded expiry dates.</p>
+  </section>
+  <section id="limits">
+    <h2>Trading risks</h2>
+    <p>Quotes can be delayed. Prices can move past a stop. Broker-held orders may fill while your computer is offline. Check outstanding requests before placing another order.</p>
+    <p>Paper uses synthetic data. Demo uses a broker’s practice environment. Neither practice results, backtests nor an AI answer can predict future returns.</p>
   </section>
 </main>
 <!-- End content -->
@@ -76,7 +78,7 @@
       <a href="guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -89,6 +91,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

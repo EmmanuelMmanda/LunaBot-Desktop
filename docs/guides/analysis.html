@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Preview a market, inspect closed candles and export a chart’s data.">
+<meta name="description" content="Inspect closed candles, check signals and export visible bars.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
-<title>Analysis workspace · Preview · LunaBot</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Analysis · Preview · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/analysis.html">
 <link rel="icon" href="../assets/lunabot.png">
 <link rel="preload" href="../assets/Figtree-Variable.ttf" as="font" type="font/ttf" crossorigin>
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,75 +34,80 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Desktop preview</p>
-  <h1>Analysis workspace</h1>
-  <p class="lead">Preview a market, inspect closed candles and export a chart’s data.</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Market workspace <span class="version">Preview</span></p>
+  <h1>Analysis</h1>
+  <p class="lead">Inspect closed candles, check signals and export visible bars.</p>
   <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg> Analysis</p>
 </header>
 <details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#market">Choose a market and timeframe</a>
 <a href="#inspect">Inspect a closed candle</a>
 <a href="#evidence">Trace a signal or execution</a>
-<a href="#save">Save a view or export candles</a></nav></details>
+<a href="#save">Save a view or export candles</a>
+<a href="#ask">Ask about the chart</a></nav></details>
 <!-- Content -->
 <section id="market"><h2>Choose a market and timeframe</h2>
-  <p class="note">This preview uses a synthetic Paper account. If your build has no Analysis tab, use <a href="charts.html#chart">Overview → Charts</a>. The <a href="../releases.html#preview">standard download</a> excludes preview builds.</p>
+  <p>Analysis is in the desktop preview. If you use the public installer, start with <a href="charts.html">Overview → Charts</a>.</p>
   <ol>
-    <li>Check the account in the top bar. Open <strong>Analysis</strong> and select <strong>Markets</strong> to show the watchlist.</li>
-    <li>Pick the exact broker symbol. If it’s missing, <a href="charts.html#watch">add a watched market</a>.</li>
-    <li>Choose a timeframe above the chart. For example, <strong>H1</strong> shows hourly candles. Use the arrows to move through history, the plus and minus buttons to zoom, or <strong>Latest</strong> to reset the view.</li>
+    <li>Check your account. Open <strong>Analysis</strong> and use <strong>Markets</strong> to show the watchlist.</li>
+    <li>Select the exact symbol. If it is missing, <a href="charts.html#watch">add it to watched markets</a>.</li>
+    <li>Choose a timeframe above the chart. <strong>M5</strong> shows five-minute candles. Move with the arrows, zoom with plus or minus, or return to <strong>Latest</strong>.</li>
   </ol>
   <figure>
-    <a class="image-open" href="../assets/preview-analysis.png" aria-label="Enlarge the Analysis workspace">
-      <img src="../assets/preview-analysis.png" width="1440" height="909" alt="Paper workspace with EURUSD selected, an hourly chart, candle properties and a No quote warning" loading="lazy">
+    <a class="image-open" href="../assets/workstation/analysis.png" aria-label="Enlarge screenshot of Synthetic XAUUSD five-minute candles with indicator layers and properties">
+      <img src="../assets/workstation/analysis.png" width="1440" height="960" alt="Synthetic XAUUSD five-minute candles with indicator layers and properties" loading="lazy">
       <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
     </a>
-    <figcaption>Analysis preview · Synthetic EURUSD history in Paper. No current quote was available.</figcaption>
+    <figcaption>Paper example with the watchlist on the left and the selected candle on the right.</figcaption>
   </figure>
 </section>
 <section id="inspect"><h2>Inspect a closed candle</h2>
-  <p>Select a candle and open <strong>Inspector → Properties</strong> to see its time, open, high, low, close and ticks. Use <strong>Chart layers</strong> to show or hide moving averages and tick volume. For a table of visible bars, open <strong>Activity → Candles</strong>.</p>
+<p>Select a candle and open <strong>Inspector → Properties</strong> to see its time, open, high, low, close and ticks. Use <strong>Chart layers</strong> to show or hide moving averages and tick volume. For a table of visible bars, open <strong>Activity → Candles</strong>.</p>
   <p><strong>No quote</strong> means a current bid and ask are unavailable. Historical candles can still appear. Check <strong>Evidence</strong> for the source, last history read, quote time and gaps. After a failed refresh, the chart may still show cached data.</p>
 </section>
 <section id="evidence"><h2>Trace a signal or execution</h2>
-  <p>Enable <strong>Signals</strong> and <strong>Executions</strong>. Triangles mark proposals and diamonds mark recorded deals. Check <strong>Activity → Timeline</strong> for events outside the closed history or with unverified clock alignment.</p>
+<p>Enable <strong>Signals</strong> and <strong>Executions</strong>. Triangles mark proposals and diamonds mark recorded deals. Check <strong>Activity → Timeline</strong> for events outside the closed history or with unverified clock alignment.</p>
   <p>In <strong>Evidence</strong>, look for the matching strategy version, last evaluation and reason. Open <strong>Risk</strong> for modeled exposure and account limits. Price gaps, fees and slippage can increase the actual loss.</p>
 </section>
 <section id="save"><h2>Save a view or export candles</h2>
-  <p>Choose <strong>Save</strong> under <strong>Saved analyses</strong> to save or replace the timeframe, zoom and layers for this market. Use <strong>Reset layout</strong> to restore the arrangement of panels.</p>
+<p>Choose <strong>Save</strong> under <strong>Saved analyses</strong> to save or replace the timeframe, zoom and layers for this market. Use <strong>Reset layout</strong> to restore the arrangement of panels.</p>
   <p>Review the visible time range before selecting <strong>CSV</strong>. The file contains the visible candles and indicators. Account activity stays out of this export. To inspect an order, go to <a href="trading.html#desk">Trade Desk</a>.</p>
+</section>
+<section id="ask"><h2>Ask about the chart</h2>
+  <p>Choose <strong>Ask AI</strong> to open <a href="ai.html#context">AI Chat</a> with the market and timeframe selected. Check the model, choose whether to include closed candles and review the exact data before you send. Opening the chat alone sends no candles.</p>
 </section>
 <!-- End content -->
 <nav class="pager" aria-label="Previous and next guides">
-  <a href="settings.html"><small>← Previous</small>Settings &amp; support</a>
-  <a href="ai.html"><small>Next →</small>AI workspace</a>
+  <a href="charts.html"><small>← Previous</small>Charts &amp; markets</a>
+  <a href="trading.html"><small>Next →</small>Trade Desk &amp; orders</a>
 </nav>
 </main>
 <aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#market">Choose a market and timeframe</a>
 <a href="#inspect">Inspect a closed candle</a>
 <a href="#evidence">Trace a signal or execution</a>
-<a href="#save">Save a view or export candles</a></nav>
+<a href="#save">Save a view or export candles</a>
+<a href="#ask">Ask about the chart</a></nav>
 <a href="settings.html#support">Get support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></aside>
 </div>
 <footer class="site-footer">
@@ -114,7 +119,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -127,6 +132,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>
