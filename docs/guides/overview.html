@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Check the account, prices and trading mode.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Overview &amp; monitoring · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/overview.html">
 <link rel="icon" href="../assets/lunabot.png">
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,24 +34,24 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
@@ -62,23 +62,46 @@
   <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg> Overview</p>
 </header>
 <details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#account">Confirm the account</a>
+<a href="#navigation">Find a workspace</a>
 <a href="#numbers">Read the main numbers</a>
 <a href="#markets">Watch markets and strategies</a>
 <a href="#modes">Choose how entries are handled</a>
 <a href="#pause">Start or pause monitoring</a></nav></details>
 <!-- Content -->
 <section id="account"><h2>Confirm the account</h2>
-<p>Use the top bar to select your account. Confirm Paper, Demo or Live, then check the last sync time. If disconnected, reconnect and wait for a fresh update before relying on balances or position counts.</p>
-<figure><a class="image-open" href="../assets/overview-light.jpg" aria-label="Enlarge screenshot">
-   <img src="../assets/overview-light.jpg" width="1440" height="980" alt="Light appearance with equity, open positions and account status" loading="lazy">
-   <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
- </a><figcaption>Paper overview with simulated funds.</figcaption></figure>
+  <ol>
+    <li>Select an account in the top bar. Confirm its name and <strong>Paper</strong>, <strong>Demo</strong> or <strong>Live</strong> label.</li>
+    <li>Open <strong>Overview → Summary</strong>. Check the last sync time before using balances or position counts. If disconnected, <a href="operations.html#actions">reconnect and reconcile</a> first.</li>
+    <li>Use <strong>Performance</strong> to review changes over time. Open <a href="reports.html">Report</a> for a specific date range.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/overview.png" aria-label="Enlarge screenshot of Overview showing account equity and watched markets for a Paper account">
+      <img src="../assets/workstation/overview.png" width="1440" height="960" alt="Overview showing account equity and watched markets for a Paper account" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>The top bar identifies the selected account. This example uses simulated funds.</figcaption>
+  </figure>
+</section>
+<section id="navigation"><h2>Find a workspace</h2>
+  <p>Use the sidebar or press <kbd>Ctrl</kbd> + <kbd>K</kbd> and search by name. On narrow screens, choose <strong>More</strong> for the remaining workspaces.</p>
+  <dl>
+    <dt>Overview and Analysis</dt><dd>Check the account, then <a href="analysis.html">inspect a market</a> and its last closed candles.</dd>
+    <dt>Trade Desk</dt><dd><a href="trading.html">Review requests</a>, open positions and pending orders, or preview a manual order.</dd>
+    <dt>Strategies and Research</dt><dd><a href="strategies.html">Save a strategy</a>, then <a href="research.html">run a historical test</a> before considering activation.</dd>
+    <dt>Report and AI Chat</dt><dd><a href="reports.html">Check performance</a> or <a href="ai.html">ask a model</a> about selected data.</dd>
+    <dt>Settings</dt><dd>Choose the gear after AI Chat or open your profile menu. From there, <a href="settings.html">set limits</a>, check your licence or <a href="connected-apps.html">connect an MCP client</a>.</dd>
+  </dl>
 </section>
 <section id="numbers"><h2>Read the main numbers</h2>
 <dl><dt>Account equity</dt><dd>The account value including current open profit or loss, as last reported.</dd><dt>Open positions</dt><dd>Positions currently recorded for the account. Pending orders are separate.</dd><dt>Tracked net P&amp;L</dt><dd>Profit or loss over the records LunaBot has tracked. Read the displayed period and coverage.</dd><dt>Drawdown</dt><dd>A fall from previously observed account equity. Stored samples may miss price moves between updates.</dd></dl>
 </section>
 <section id="markets"><h2>Watch markets and strategies</h2>
-<p><strong>Watched markets</strong> lists the markets being followed, their quotes and freshness. <strong>Active strategies</strong> shows each market, timeframe and latest activity.</p><p>A strategy may be monitoring without producing a trade. Read its latest activity, then open the strategy to inspect its settings.</p><p><strong>Current Scouts</strong> shows recent actionable trade ideas. Closed, rejected and expired Scouts are kept in history.</p>
+  <ol>
+    <li>In <strong>Overview → Summary</strong>, choose <strong>Edit markets</strong>. Search for the exact broker symbol, including any suffix, then enable it.</li>
+    <li>Return to <strong>Watched markets</strong> and check the bid, ask and quote time. <a href="charts.html">Compare charts</a> on different timeframes.</li>
+    <li>Read <strong>Active strategies</strong> for the latest activity. Open a strategy to <a href="strategies.html#no-trade">find out why it is waiting</a>.</li>
+    <li>Review active ideas in <strong>Current Scouts</strong>. Closed, rejected or expired ideas stay in history.</li>
+  </ol>
 </section>
 <section id="modes"><h2>Choose how entries are handled</h2>
 <dl><dt>Observe only</dt><dd>Watch account and strategy activity without submitting strategy entries.</dd><dt>Review &amp; approve</dt><dd>Review an eligible proposal before approving it.</dd><dt>Automatic</dt><dd>Eligible entries can be submitted under your saved strategy, account and risk settings.</dd></dl><p>Save mode changes in <strong>Settings → Trading mode</strong>. Changing the mode does not close existing trades.</p>
@@ -95,6 +118,7 @@
 </nav>
 </main>
 <aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#account">Confirm the account</a>
+<a href="#navigation">Find a workspace</a>
 <a href="#numbers">Read the main numbers</a>
 <a href="#markets">Watch markets and strategies</a>
 <a href="#modes">Choose how entries are handled</a>
@@ -110,7 +134,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -123,6 +147,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

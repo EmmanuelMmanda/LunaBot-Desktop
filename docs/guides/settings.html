@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Change account limits, recover a PIN or check for updates.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Settings &amp; support · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/settings.html">
 <link rel="icon" href="../assets/lunabot.png">
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,29 +34,29 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Assistants &amp; settings</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Manage LunaBot</p>
   <h1>Settings &amp; support</h1>
   <p class="lead">Change account limits, recover a PIN or check for updates.</p>
   <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg> Settings</p>
@@ -65,15 +65,38 @@
 <a href="#risk">Risk limits and markets</a>
 <a href="#personalise">Profile, appearance and the tray</a>
 <a href="#lock">App lock and PIN</a>
-<a href="#activation">Activation</a>
+<a href="#activation">Activation and renewal</a>
 <a href="#updates">Check for updates</a>
 <a href="#support">Get help</a></nav></details>
 <!-- Content -->
 <section id="mode"><h2>Trading mode and startup</h2>
-<p>In <strong>Trading mode</strong>, choose Observe only, Review &amp; approve or Automatic and save. Choose separately whether the app should reconnect at startup, resume monitoring after reconnect or stop the managed MT5 terminal when paused.</p><p>Automatic monitoring can submit eligible entries after startup. Read the confirmation before saving that combination.</p>
+<ol>
+    <li>Select the account. Open <strong>Settings</strong> from your profile, the gear after AI Chat, or the search window opened with <kbd>Ctrl</kbd> + <kbd>K</kbd>.</li>
+    <li>Choose <strong>Trading mode</strong>. Select <strong>Observe only</strong>, <strong>Review &amp; approve</strong> or <strong>Automatic</strong> and save. <a href="overview.html#modes">Compare the modes</a> before enabling entries.</li>
+    <li>Review reconnect at startup, resume monitoring after reconnect and whether to stop the managed MT5 terminal when paused. With automatic entries enabled, starting LunaBot can lead to orders after reconnect.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/settings-mode.png" aria-label="Enlarge screenshot of Trading mode settings showing Observe only, Review and approve and Automatic">
+      <img src="../assets/workstation/settings-mode.png" width="1440" height="960" alt="Trading mode settings showing Observe only, Review and approve and Automatic" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Check both the account mode and how it applies to existing strategies.</figcaption>
+  </figure>
 </section>
 <section id="risk"><h2>Risk limits and markets</h2>
-<p><strong>Risk limits</strong> contains account limits for trade risk and the other supported account controls. Review units carefully, especially percentages, lots and broker points.</p><p><strong>Markets</strong> controls the watched symbols. Changes are account-specific. Check which account is selected before saving.</p>
+<ol>
+    <li>Open <strong>Risk limits</strong>. Confirm the account. Review per-trade risk and exposure limits. Check which fields use percentages, lots or broker points.</li>
+    <li>Expand <strong>Daily controls</strong>. Check when daily limits reset and which timezone applies. In <strong>Execution costs &amp; timing</strong>, review the displayed assumptions.</li>
+    <li>Review <strong>Portfolio correlation</strong> before changing how related positions count towards exposure. Save your changes and reopen the panel to verify the values.</li>
+    <li>Open <strong>Markets</strong> to <a href="charts.html#watch">choose watched symbols</a> for this account.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/settings.png" aria-label="Enlarge screenshot of Paper risk limits with account controls and expandable groups">
+      <img src="../assets/workstation/settings.png" width="1440" height="960" alt="Paper risk limits with account controls and expandable groups" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Check the account name before saving risk limits.</figcaption>
+  </figure>
 </section>
 <section id="personalise"><h2>Profile, appearance and the tray</h2>
 <p>Use the profile menu to edit your display name and timezone. Choose the supported Light, Dark or System appearance.</p><p>Review desktop preferences for minimising or closing to the tray and whether Exit from the tray is allowed while the app is locked. Closing a window to the tray can leave LunaBot running.</p><p>Quick Monitor gives a small account view. Use its full-workstation action when you need the chart, order ticket or detailed settings.</p>
@@ -81,8 +104,13 @@
 <section id="lock"><h2>App lock and PIN</h2>
 <p>Use <strong>Authentication</strong> to manage the local app lock. If you lose the PIN, start recovery from the lock screen and send the displayed App code to support.</p><p>PIN recovery is separate from licence renewal. Never share the PIN, trading password or full activation token.</p>
 </section>
-<section id="activation"><h2>Activation</h2>
-<p>Open <strong>About → Licence details</strong> to see the device code, activation state and expiry.</p><p>After expiry, new exposure is blocked. You can still view records and use permitted cancellation, closure and protection that does not increase exposure. Activation does not automatically resume trading.</p><p>For renewal or device replacement, contact support with the device code. Re-downloading an existing licence does not extend its expiry.</p>
+<section id="activation"><h2>Activation and renewal</h2>
+<ol>
+    <li>Open your profile and choose <strong>Licence details</strong>. You can also check <strong>Settings → About</strong>. Read the activation state, device code and expiry.</li>
+    <li>For renewal or device replacement, contact <a href="#support">private support</a> with the device code. Downloading the same licence again keeps its original expiry.</li>
+    <li>After activation, verify the account, trading mode and monitoring state before resuming. Activation alone does not restart trading.</li>
+  </ol>
+  <p>After expiry, new exposure is blocked. You can still view records and use permitted cancellation, closure and protective changes that do not increase exposure.</p>
 </section>
 <section id="updates"><h2>Check for updates</h2>
 <p>Open <strong>About → Check for updates</strong>. Read the release notes and <a href="../releases.html#update">update checklist</a> before installing. Public releases come from GitHub and require your action.</p>
@@ -92,15 +120,15 @@
 </section>
 <!-- End content -->
 <nav class="pager" aria-label="Previous and next guides">
-  <a href="mcp.html"><small>← Previous</small>Use an MCP assistant</a>
-  <a href="analysis.html"><small>Next →</small>Analysis workspace</a>
+  <a href="operations.html"><small>← Previous</small>Operations</a>
+  <a href="../guide.html"><small>Next →</small>All guides</a>
 </nav>
 </main>
 <aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#mode">Trading mode and startup</a>
 <a href="#risk">Risk limits and markets</a>
 <a href="#personalise">Profile, appearance and the tray</a>
 <a href="#lock">App lock and PIN</a>
-<a href="#activation">Activation</a>
+<a href="#activation">Activation and renewal</a>
 <a href="#updates">Check for updates</a>
 <a href="#support">Get help</a></nav>
 <a href="settings.html#support">Get support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></aside>
@@ -114,7 +142,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -127,6 +155,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

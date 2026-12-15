@@ -9,17 +9,30 @@ ROOT = Path(__file__).resolve().parents[1] / "docs"
 SITE = "https://emmanuelmmanda.github.io/LunaBot-Desktop/"
 REPO = "https://github.com/EmmanuelMmanda/LunaBot-Desktop"
 START, END = "<!-- Content -->", "<!-- End content -->"
+# Set only after verifying the public installer and matching release manifest.
+STABLE_VERSION = "0.2.5"
+STABLE = json.loads((ROOT / f"LunaBot_{STABLE_VERSION}_release-manifest.json").read_text(encoding="utf-8"))
+SETUP = STABLE["installer"]
+EXPECTED = f"LunaBot_{STABLE_VERSION}_x64-setup.exe"
+INSTALLER = f"{REPO}/releases/download/v{STABLE_VERSION}/{EXPECTED}"
+if not (re.fullmatch(r"\d+\.\d+\.\d+", STABLE_VERSION)
+        and STABLE["release_tag"] == f"v{STABLE_VERSION}"
+        and SETUP["download_url"] == INSTALLER and SETUP["name"] == EXPECTED
+        and re.fullmatch("[a-f0-9]{64}", SETUP["sha256"])
+        and f"{SETUP['sha256']}  {EXPECTED}" in (ROOT / "SHA256SUMS.txt").read_text().splitlines()):
+    raise ValueError("Check the stable installer, release tag and SHA256SUMS.txt")
 GROUPS = {
     "Getting started": ["install", "mt5", "overview"],
-    "Markets & orders": ["charts", "trading", "reports"],
-    "Strategies & research": ["strategies", "research", "operations"],
-    "Assistants & settings": ["connected-apps", "mcp", "settings"],
-    "Desktop preview": ["analysis", "ai"],
+    "Market workspace": ["charts", "analysis", "trading"],
+    "Strategy testing": ["strategies", "research", "reports"],
+    "AI & MCP": ["ai", "connected-apps", "mcp"],
+    "Manage LunaBot": ["operations", "settings"],
 }
+PREVIEW = {"analysis", "ai"}
 # Guide heading, task summary, and location in the desktop app.
 GUIDES = {
-    "analysis": ("Analysis workspace", "Preview a market, inspect closed candles and export a chart’s data.", "Analysis"),
-    "ai": ("AI workspace", "Check a model and review a single read-only question.", "AI"),
+    "analysis": ("Analysis", "Inspect closed candles, check signals and export visible bars.", "Analysis"),
+    "ai": ("AI Chat", "Connect a model and choose which data to share with each message.", "AI Chat"),
     "install": ("Install & first launch", "Verify the installer and practise with a Paper account.", "First launch"),
     "mt5": ("Connect MetaTrader 5", "Choose an MT5 terminal and verify your Demo account.", "First launch → MT5 Demo"),
     "overview": ("Overview & monitoring", "Check the account, prices and trading mode.", "Overview"),
@@ -27,18 +40,18 @@ GUIDES = {
     "trading": ("Trade Desk & orders", "Preview an order and check what the broker received.", "Trade Desk"),
     "reports": ("Trading reports", "Review results for a date range and export a report.", "Report"),
     "strategies": ("Set up a strategy", "Save a draft, set limits and investigate skipped entries.", "Strategies → Add strategy"),
-    "research": ("Research & backtests", "Replay historical data and compare tests with the same costs.", "Research → Add research"),
+    "research": ("Research & backtests", "Replay historical data and compare tests with the same costs.", "Research → New backtest"),
     "operations": ("Operations", "Check terminal health, reconnect or resume setup.", "Settings → Operations"),
-    "connected-apps": ("Connected apps", "Grant, verify or revoke an assistant’s access.", "Settings → Connected apps"),
-    "mcp": ("Use an MCP assistant", "Try a read-only request and review a proposal.", "Settings → Connected apps"),
+    "connected-apps": ("Connect an MCP client", "Set up Codex, Claude or another compatible assistant.", "Settings → Connected apps"),
+    "mcp": ("Use MCP tools", "Check an account, test a draft and review a Scout.", "Settings → Connected apps"),
     "settings": ("Settings & support", "Change account limits, recover a PIN or check for updates.", "Settings"),
 }
 PAGES = {
     "index": ("Trading workstation for Windows", "Explore LunaBot for Windows. Follow markets, test strategies and review orders in Paper or MT5 Demo."),
     "guide": ("User guide", "Find illustrated instructions for Paper, MetaTrader 5, Trade Desk, strategy tests and connected assistants."),
     "releases": ("Releases", "Review LunaBot desktop releases, verify a Windows installer and plan an update."),
-    "download": ("Download for Windows", "Get the latest stable LunaBot Windows x64 installer or ZIP and verify your download."),
-    "mcp": ("AI assistants", "Explore local examples of LunaBot with an MCP assistant. Try read-only prompts and review permissions."),
+    "download": ("Download for Windows", "Download LunaBot for Windows x64 and check the installer."),
+    "mcp": ("AI Chat & MCP", "Choose the built-in AI Chat or connect an external assistant. Explore sample workflows and copy prompts."),
 }
 
 
@@ -50,7 +63,12 @@ def content(path):
     text = (ROOT / path).read_text(encoding="utf-8")
     if text.count(START) != 1 or text.count(END) != 1:
         raise ValueError(f"Missing or duplicate content markers in {path}")
-    return text.split(START)[1].split(END)[0].strip()
+    article = text.split(START)[1].split(END)[0].strip()
+    # Round-trip installer controls in the editable pages without hand-copying URLs.
+    if "<!-- Installer -->" in article:
+        cta = f'<a class="button" href="{INSTALLER}">{icon("windows", "../" if path.startswith("guides/") else "")}Download for Windows</a>'
+        article = re.sub(r"<!-- Installer -->.*?<!-- End installer -->", f"<!-- Installer -->{cta}<!-- End installer -->", article, flags=re.S)
+    return article
 
 
 def render(page, title, summary, body, guide=False):
@@ -58,11 +76,12 @@ def render(page, title, summary, body, guide=False):
     name = f"guides/{page}.html" if guide else f"{page}.html"
     current = "guide" if guide else page
     links = []
-    for slug, label in [("index", "Product"), ("guide", "User guide"), ("mcp", "AI assistants"), ("releases", "Releases")]:
+    for slug, label in [("index", "Overview"), ("guide", "User guide"), ("mcp", "AI & MCP"), ("releases", "Updates")]:
         active = (' aria-current="true"' if guide else ' aria-current="page"') if slug == current else ""
-        links.append(f'<a href="{prefix}{slug}.html"{active}>{label}</a>')
+        links.append(f'<a href="{prefix}{slug}.html"{active}>{escape(label)}</a>')
     brand = f'<a class="brand" href="{prefix}index.html"><img src="{prefix}assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>'
     extras = '<link rel="stylesheet" href="mcp.css">\n<script src="mcp.js" defer></script>' if current == "mcp" else ""
+    download = "" if "<!-- Installer -->" in body else f'    <a class="button download-link" aria-label="Download for Windows" href="{INSTALLER}">{icon("windows", prefix)}<span>Download</span></a>'
     header = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -70,7 +89,7 @@ def render(page, title, summary, body, guide=False):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="{escape(summary)}">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>{escape(title)} · LunaBot</title>
 <link rel="canonical" href="{SITE}{'' if current == 'index' else name}">
 <link rel="icon" href="{prefix}assets/lunabot.png">
@@ -89,7 +108,7 @@ def render(page, title, summary, body, guide=False):
     <nav id="primary-nav" aria-label="Main">{''.join(links)}</nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden>{icon('search', prefix)}<span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden>{icon('theme', prefix)}<select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="{prefix}download.html">{icon('install', prefix)}<span>Download</span></a>
+{download}
   </div>
 </header>"""
     footer = f"""<footer class="site-footer">
@@ -101,7 +120,7 @@ def render(page, title, summary, body, guide=False):
       <a href="{prefix}guides/settings.html#support">Support</a>
       <a href="{REPO}">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="{REPO}/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="{prefix}releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -114,6 +133,7 @@ def render(page, title, summary, body, guide=False):
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus>{icon('close', prefix)}</button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>
@@ -135,7 +155,8 @@ def menu(active=None):
                 rows.append(f'<a href="{slug}.html"{current}>{icon(slug, "../")}{escape(title)}</a>')
             else:
                 alias = "connected" if slug == "connected-apps" else slug
-                rows.append(f'<a id="{alias}" href="guides/{slug}.html">{icon(slug)}<div><h3>{escape(title)}</h3><p>{escape(summary)}</p></div>{icon("chevron")}</a>')
+                version = ' <span class="version">Preview</span>' if slug in PREVIEW else ''
+                rows.append(f'<a id="{alias}" href="guides/{slug}.html">{icon(slug)}<div><h3>{escape(title)}{version}</h3><p>{escape(summary)}</p></div>{icon("chevron")}</a>')
         rows.append("</section>")
     return "\n".join(rows)
 
@@ -160,14 +181,15 @@ def markdown_indexes():
         guide.extend(["", f"## {group}", ""])
         for slug in slugs:
             title, summary, _ = GUIDES[slug]
-            link = f"[{title}]({SITE}guides/{slug}.html)"
+            link = f"[{title}]({SITE}guides/{slug}.html)" + (" (preview)" if slug in PREVIEW else "")
             links.append(link)
             guide.append(f"- {link} — {summary}")
         table.append(f"| {group} | {' · '.join(links)} |")
     guide.extend([
         "", "Preview screens use simulated Paper accounts. Check your installed version before following those guides.", "",
-        f"[Windows releases]({REPO}/releases/latest) · [Product limits](PRODUCT-LIMITS.md) · [Support]({SITE}guides/settings.html#support)", ""
+        f"[Download for Windows]({INSTALLER}) · [Product limits](PRODUCT-LIMITS.md) · [Support]({SITE}guides/settings.html#support)", ""
     ])
+    before = re.sub(r"\[Download for Windows\]\([^)]*\)", f"[Download for Windows]({INSTALLER})", before)
     return {
         readme: before + start + "\n" + "\n".join(table) + "\n" + end + after,
         ROOT / "WORKSTATION-GUIDE.md": "\n".join(guide),
@@ -192,18 +214,19 @@ def build():
             topics.append([anchor, heading, plain(body)])
         if len(topics) != article.count("<section") or not topics:
             raise ValueError(f"Every guide section in {slug} needs an id and h2")
-        search_title = f"{title} · Preview" if group == "Desktop preview" else title
+        search_title = f"{title} · Preview" if slug in PREVIEW else title
         index.append(dict(slug=slug, title=search_title, summary=summary, topics=topics))
         toc = "\n".join(links)
         previous = order[position-1] if position else None
         following = order[position+1] if position+1 < len(order) else None
+        version = ' <span class="version">Preview</span>' if slug in PREVIEW else ''
         body = f"""<div class="docs-layout wrap">
 <nav class="guide-sidebar" aria-label="Guides">
 {menu(slug)}
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> {icon("chevron", "../")} {escape(group)}</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> {icon("chevron", "../")} {escape(group)}{version}</p>
   <h1>{escape(title)}</h1>
   <p class="lead">{escape(summary)}</p>
   <p class="app-path">{icon(slug, "../")} {escape(location)}</p>

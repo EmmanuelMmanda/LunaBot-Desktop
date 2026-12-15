@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Try a read-only request and review a proposal.">
+<meta name="description" content="Check an account, test a draft and review a Scout.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
-<title>Use an MCP assistant · LunaBot</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Use MCP tools · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/mcp.html">
 <link rel="icon" href="../assets/lunabot.png">
 <link rel="preload" href="../assets/Figtree-Variable.ttf" as="font" type="font/ttf" crossorigin>
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,75 +34,109 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Assistants &amp; settings</p>
-  <h1>Use an MCP assistant</h1>
-  <p class="lead">Try a read-only request and review a proposal.</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> AI &amp; MCP</p>
+  <h1>Use MCP tools</h1>
+  <p class="lead">Check an account, test a draft and review a Scout.</p>
   <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg> Settings → Connected apps</p>
 </header>
-<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#start">What you need</a>
-<a href="#connect">Connect in four steps</a>
-<a href="#first">Make a read-only request</a>
-<a href="#trade">From a request to a trade</a>
-<a href="#prompts">Copy a sample prompt</a>
-<a href="#limits">Check the evidence</a>
-<a href="#control">Stay in control</a></nav></details>
+<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#start">Choose the right assistant</a>
+<a href="#connect">Connect your client</a>
+<a href="#first">Ask for account status</a>
+<a href="#permissions">Match permissions to the task</a>
+<a href="#draft">Research a disabled draft</a>
+<a href="#trade">Review a Scout or order preview</a>
+<a href="#prompts">Try another request</a>
+<a href="#limits">Verify the evidence</a>
+<a href="#control">Stop further access</a></nav></details>
 <!-- Content -->
-<section id="start"><h2>What you need</h2>
-<p>Use LunaBot on Windows, a Paper or MT5 Demo account and a client that supports the Model Context Protocol (MCP). The client may require its own sign-in or subscription.</p><p><a href="../mcp.html#try-it">Try the interactive example</a> before connecting an account.</p>
+<section id="start"><h2>Choose the right assistant</h2>
+  <p>With MCP, an external client can ask LunaBot to perform tasks on the accounts you share. Start with one practice account. Your client may require its own subscription or model access.</p>
+  <p>The <a href="ai.html">built-in AI Chat preview</a> answers questions using selected context. Use MCP for tools such as reading account records or starting a research job.</p>
 </section>
-<section id="connect"><h2>Connect in four steps</h2>
-<ol><li>In LunaBot, open <strong>Settings → Connected apps → Connect assistant</strong>. Choose Codex, Claude Desktop, Claude Code or Other.</li><li>Select your Paper or Demo account. Start with <strong>Account records</strong>; add <strong>Research jobs</strong> if needed.</li><li>Create the connection and follow its configuration instructions. Restart the client if it needs to load the new settings.</li><li>Ask the assistant to read your account status. Confirm a real request appears in LunaBot’s connection activity.</li></ol><p>Your client must support the MCP connection. See <a href="connected-apps.html">Connected apps</a> for configuration and troubleshooting.</p>
+<section id="connect"><h2>Connect your client</h2>
+  <ol>
+    <li>Open <strong>Settings → Connected apps → Connect assistant</strong>. Choose the client, name and access duration.</li>
+    <li>Share one Paper or Demo account and only <strong>Account records</strong>.</li>
+    <li>Choose <strong>Create and continue</strong>. <a href="connected-apps.html#configure">Configure the client</a>, restart it and run the local test.</li>
+  </ol>
 </section>
-<section id="first"><h2>Make a read-only request</h2>
-<blockquote>Read my shared Demo account in LunaBot. Tell me whether it is connected, which trades are open and whether monitoring is running. Make no changes.</blockquote><p>Match the account in the answer with the one you shared. Check the request in <strong>Connected apps</strong>. <a href="connected-apps.html#help">Troubleshoot access</a> if it is missing.</p>
+<section id="first"><h2>Ask for account status</h2>
+  <p>In the connected assistant, send this request. Replace “Demo” with “Paper” if needed.</p>
+  <blockquote>Read my shared Demo account in LunaBot. Report the connection, monitoring state, open positions and pending orders. Flag stale data. Make no changes.</blockquote>
+  <p>Compare the answer with <strong>Overview</strong> and <strong>Trade Desk</strong>. Confirm the request appears in <strong>Connected apps</strong>. If it’s missing, <a href="connected-apps.html#help">check the client configuration</a>.</p>
 </section>
-<section id="trade"><h2>From a request to a trade</h2>
-<ol><li><strong>Ask for a setup.</strong> Name the market and account. Ask the assistant to use available current data and saved limits, and explain when it would choose no trade.</li><li><strong>Prepare it in LunaBot.</strong> A permitted assistant can submit a Scout or preview a protected manual order. A description in chat is not an order.</li><li><strong>Review the terms.</strong> Inspect the market, side, size, stop, target, costs and estimated risk. Ask for missing details.</li><li><strong>Approve when appropriate.</strong> In Review mode, eligible proposals wait for approval. Manual submission requires its separate permission and exact preview. LunaBot rechecks the request at submission.</li><li><strong>Check the result.</strong> Confirm the broker response and resulting position or pending order. A request may be rejected, expire or require reconciliation.</li></ol><p>Automatic Scout handling requires compatible account mode, Scout policy and execution permissions. Live use also needs Live activation. Grant these deliberately after you understand the Demo workflow.</p>
+<section id="permissions"><h2>Match permissions to the task</h2>
+  <p>Add only the individual permissions you need. Review the selected accounts and reconnect after any change.</p>
+  <dl>
+    <dt>Read &amp; research</dt><dd><strong>Account records</strong> reads balances and activity. <strong>Research jobs</strong> can run tests. <strong>Investigations</strong> can create and replay saved cases.</dd>
+    <dt>Strategy &amp; Scouts</dt><dd><strong>Strategy drafts</strong> creates disabled material. <strong>Trade proposals</strong> prepares ideas for review. <strong>Scout policy</strong> can change how that client’s ideas are handled.</dd>
+    <dt>Account controls</dt><dd>Spread limits, risk limits, trading mode and monitoring are separate permissions. Leave these off for analysis.</dd>
+    <dt>Broker operations</dt><dd>Pending orders, position management, manual preview, manual submission and execution have separate controls. A preview alone cannot submit a trade.</dd>
+  </dl>
 </section>
-<section id="prompts"><h2>Copy a sample prompt</h2>
-<p>The <a href="../mcp.html#prompts">prompt library</a> includes account checks, historical research, Scouts, strategy drafts, order previews and trade reviews. Review permissions for each example before using it.</p>
+<section id="draft"><h2>Research a disabled draft</h2>
+  <ol>
+    <li>With the appropriate draft permission, ask for a supported <a href="../mcp.html#prompt-3">disabled strategy draft</a>. Specify the exact market and timeframe.</li>
+    <li>Open <strong>Strategies</strong>. Read the saved rules and filters, confirm the account and check that monitoring for this strategy is off.</li>
+    <li>Run a <a href="research.html#first">backtest</a> yourself or grant Research jobs to request one. Match the strategy version, costs and data coverage to the returned result.</li>
+  </ol>
 </section>
-<section id="limits"><h2>Check the evidence</h2>
-<p>Ask for the underlying LunaBot result and any missing market data. Confirm costs and history before relying on a comparison. An assistant can make mistakes. A backtest cannot guarantee profit.</p>
+<section id="trade"><h2>Review a Scout or order preview</h2>
+  <p>A Scout is a trading idea from an assistant. A chat message alone cannot confirm that LunaBot received it.</p>
+  <ol>
+    <li>In <strong>Connected apps</strong>, open the client’s <strong>Scout policy</strong>. Use research-only for observations or approval-required to review eligible proposals.</li>
+    <li>Ask for an idea on your practice account. Open <strong>Trade Desk → Scouts</strong> and check its source, market, proposed size, stop, target, costs and expiry.</li>
+    <li>Inspect any proposal under <strong>Review</strong>. Reject it if the terms or risk are unclear. Approval can lead to a broker request.</li>
+    <li>For a manual order, inspect the exact preview. Changed or expired terms require a fresh preview. Check <strong>Orders</strong> and <strong>Open</strong> for the recorded result. If uncertain, <a href="trading.html#preview">reconcile before retrying</a>.</li>
+  </ol>
+  <p class="note">Automatic handling requires compatible permissions, Scout policy and account mode. Live use also requires explicit Live authority and activation. Review these settings separately.</p>
 </section>
-<section id="control"><h2>Stay in control</h2>
-<p>In <strong>Connected apps</strong>, change the accounts and actions a client may access, inspect its activity or revoke it. Saving changed permissions rotates access and requires reconnecting the client.</p><p>Use <strong>Pause new entries</strong> to stop new entries while broker sync and existing-position management continue. Full monitoring pause follows your managed-MT5 preference and can also stop local management. Broker-held stops and targets remain at the broker.</p><p>Never paste connection credentials or broker passwords into a public conversation. For assistance, email <a href="mailto:luneya17@gmail.com">luneya17@gmail.com</a>.</p>
+<section id="prompts"><h2>Try another request</h2>
+  <p>Use the <a href="../mcp.html#prompts">prompt library</a> for account checks, historical research, strategy drafts and order previews. Each example lists the relevant permissions. The <a href="../mcp.html#try-it">sample walkthrough</a> works without an account.</p>
+</section>
+<section id="limits"><h2>Verify the evidence</h2>
+  <p>Ask the assistant to identify the source, data time and missing information. Check them in LunaBot before acting. Model answers can be wrong, and historical performance cannot predict future returns.</p>
+</section>
+<section id="control"><h2>Stop further access</h2>
+  <p>Use <a href="connected-apps.html#manage">Revoke</a> to stop a client’s access. To block new account entries, use <strong>Pause new entries</strong>. A full monitoring pause can also stop local management. Check broker positions and outstanding orders separately.</p>
 </section>
 <!-- End content -->
 <nav class="pager" aria-label="Previous and next guides">
-  <a href="connected-apps.html"><small>← Previous</small>Connected apps</a>
-  <a href="settings.html"><small>Next →</small>Settings &amp; support</a>
+  <a href="connected-apps.html"><small>← Previous</small>Connect an MCP client</a>
+  <a href="operations.html"><small>Next →</small>Operations</a>
 </nav>
 </main>
-<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#start">What you need</a>
-<a href="#connect">Connect in four steps</a>
-<a href="#first">Make a read-only request</a>
-<a href="#trade">From a request to a trade</a>
-<a href="#prompts">Copy a sample prompt</a>
-<a href="#limits">Check the evidence</a>
-<a href="#control">Stay in control</a></nav>
+<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#start">Choose the right assistant</a>
+<a href="#connect">Connect your client</a>
+<a href="#first">Ask for account status</a>
+<a href="#permissions">Match permissions to the task</a>
+<a href="#draft">Research a disabled draft</a>
+<a href="#trade">Review a Scout or order preview</a>
+<a href="#prompts">Try another request</a>
+<a href="#limits">Verify the evidence</a>
+<a href="#control">Stop further access</a></nav>
 <a href="settings.html#support">Get support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></aside>
 </div>
 <footer class="site-footer">
@@ -114,7 +148,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -127,6 +161,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

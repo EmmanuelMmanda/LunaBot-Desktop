@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Check a model and review a single read-only question.">
+<meta name="description" content="Connect a model and choose which data to share with each message.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
-<title>AI workspace · Preview · LunaBot</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>AI Chat · Preview · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/ai.html">
 <link rel="icon" href="../assets/lunabot.png">
 <link rel="preload" href="../assets/Figtree-Variable.ttf" as="font" type="font/ttf" crossorigin>
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,88 +34,116 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Desktop preview</p>
-  <h1>AI workspace</h1>
-  <p class="lead">Check a model and review a single read-only question.</p>
-  <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg> AI</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> AI &amp; MCP <span class="version">Preview</span></p>
+  <h1>AI Chat</h1>
+  <p class="lead">Connect a model and choose which data to share with each message.</p>
+  <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg> AI Chat</p>
 </header>
-<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#provider">Choose a provider</a>
-<a href="#check">Check model access</a>
-<a href="#review">Review what you’re sharing</a>
-<a href="#answer">Verify and clear the answer</a></nav></details>
+<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#provider">Set up a model</a>
+<a href="#check">Verify access and draft a message</a>
+<a href="#context">Choose what to include</a>
+<a href="#review">Review and send once</a>
+<a href="#answer">Check the answer and clear the chat</a>
+<a href="#trouble">If a message cannot be sent</a></nav></details>
 <!-- Content -->
-<section id="provider"><h2>Choose a provider</h2>
-  <p class="note">The built-in AI workspace is a read-only desktop preview. It cannot place orders or change settings. For a separate assistant with account permissions, use <a href="connected-apps.html">Connected apps</a>.</p>
-  <p>Open <strong>AI</strong>, confirm the selected Paper account and choose a connection in <strong>Provider</strong>.</p>
-  <dl>
-    <dt>Local · OpenAI compatible</dt>
-    <dd>Start a trusted model server on this computer that supports Chat Completions. Enter its port and exact model ID. A local server may log or forward requests.</dd>
-    <dt>OpenAI</dt>
-    <dd>In the Windows desktop app, enter your API key in the dedicated field and select <strong>Save key</strong>. Enter a model ID available to your API account. Usage may incur charges.</dd>
-  </dl>
+<section id="provider"><h2>Set up a model</h2>
+  <p>Open <strong>AI Chat</strong> on a practice account. This built-in chat is read-only. For an external assistant that can use account tools, <a href="connected-apps.html">set up MCP</a>.</p>
+  <ol>
+    <li>Select <strong>Set up model</strong> or open <strong>Model connection</strong>.</li>
+    <li>Choose a provider. For <strong>OpenAI</strong> on Windows, paste your API key into the key field and select <strong>Save key</strong>. Windows protects the saved key on this computer. For <strong>Local · OpenAI compatible</strong>, start a trusted Chat Completions server on this computer and enter its port (1024–65535). Use <code>127.0.0.1</code>. The local connection sends no API key.</li>
+    <li>Enter the provider’s exact <strong>Model ID</strong>. For a local model, use the name shown by your server.</li>
+  </ol>
+  <p class="note">OpenAI API usage can incur charges. A local server may retain or forward messages. Keep passwords, keys and identifying details out of chat.</p>
   <figure>
-    <a class="image-open" href="../assets/preview-ai-setup.png" aria-label="Enlarge local provider setup">
-      <img src="../assets/preview-ai-setup.png" width="1440" height="900" alt="Local provider with port and model ID fields, Check model button and account context off" loading="lazy">
+    <a class="image-open" href="../assets/workstation/ai-setup.png" aria-label="Enlarge screenshot of AI Chat model connection settings">
+      <img src="../assets/workstation/ai-setup.png" width="1440" height="960" alt="AI Chat model connection settings" loading="lazy">
       <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
     </a>
-    <figcaption>AI preview · Local provider setup in Paper. Use your own server’s port and model ID.</figcaption>
+    <figcaption>Select the provider first. Use your own model ID and connection details.</figcaption>
   </figure>
 </section>
-<section id="check"><h2>Check model access</h2>
-  <p>Choose <strong>Check model</strong>. This looks up the model with your provider. The question and account details stay in LunaBot during this check.</p>
-  <p>If access fails or expires, check the connection, port or key and exact model ID before trying again. A successful lookup confirms that the provider lists the model. A later request can still fail.</p>
-</section>
-<section id="review"><h2>Review what you’re sharing</h2>
+<section id="check"><h2>Verify access and draft a message</h2>
   <ol>
-    <li>Enter a question, such as “What should I check before interpreting a backtest?” Leave credentials and identifying details out.</li>
-    <li>Leave account context off for a general question. To ask about this account, select <strong>Include this account’s risk settings once</strong>. Check the environment, account mode and three risk percentages.</li>
-    <li>Select <strong>Review question</strong>. Check the destination, model and text. Expand <strong>View exact question data</strong> to inspect the request. Choose <strong>Edit</strong> to change it.</li>
-    <li>Only when ready, select <strong>Send once</strong>. If the review expires, review the question again.</li>
+    <li>Choose <strong>Check model</strong>. Wait for the model to appear as available. This step checks access without sending the conversation.</li>
+    <li>Select <strong>Read a chart</strong>, <strong>Review risk</strong> or <strong>Challenge a backtest</strong>, or write your own question.</li>
+    <li>Try a general question first, with all context options off. For example, “Which costs should I check before comparing two backtests?”</li>
   </ol>
   <figure>
-    <a class="image-open" href="../assets/preview-ai-review.png" aria-label="Enlarge the question review">
-      <img src="../assets/preview-ai-review.png" width="1440" height="900" alt="Review before sending with a local test model, a question about risk and optional Paper settings" loading="lazy">
+    <a class="image-open" href="../assets/workstation/ai-chat.png" aria-label="Enlarge screenshot of the AI Chat conversation and message composer">
+      <img src="../assets/workstation/ai-chat.png" width="1440" height="960" alt="the AI Chat conversation and message composer" loading="lazy">
       <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
     </a>
-    <figcaption>AI preview · The local destination and risk settings are examples. No broker account or paid provider was used.</figcaption>
+    <figcaption>Example with a test provider. Verify the answer against the underlying records.</figcaption>
   </figure>
 </section>
-<section id="answer"><h2>Verify and clear the answer</h2>
-  <p>Check the response against your saved settings and <a href="analysis.html#evidence">Analysis evidence</a>. The model can make mistakes. Each question stands alone. If a request times out, check the provider before sending again.</p>
-  <p>Choose <strong>Clear answer</strong> or leave the workspace to clear the displayed response. The provider may retain its own records. <strong>Remove key</strong> clears a saved OpenAI key from LunaBot. Revoke it with the provider to disable it there too.</p>
+<section id="context"><h2>Choose what to include</h2>
+  <p>Under <strong>Include with this message</strong>, check each selection before you continue. A suggested chart prompt can select candles for you.</p>
+  <dl>
+    <dt>Recent chat</dt><dd>Share up to four earlier exchanges. Previous answers can quote earlier attachments even when the original data is omitted.</dd>
+    <dt>Closed candles</dt><dd>Select a watched market and timeframe. Check the candle dates and source. <a href="analysis.html#inspect">Inspect the chart</a> first if the history looks incomplete. Closed bars cannot confirm a current quote.</dd>
+    <dt>Risk settings</dt><dd>Include the account environment, trading mode and percentages for risk per trade, combined risk and the daily loss threshold.</dd>
+  </dl>
+  <p>For a follow-up that refers to an earlier answer, include recent chat or restate the relevant facts.</p>
+</section>
+<section id="review"><h2>Review and send once</h2>
+  <ol>
+    <li>Choose <strong>Review message</strong> or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>. This opens the review without sending the message.</li>
+    <li>Check the model, destination and question. Expand <strong>View exact message data</strong> to inspect the included context.</li>
+    <li>Choose <strong>Edit</strong> or press <kbd>Esc</kbd> to go back. To send what you reviewed, select <strong>Send once</strong> within 90 seconds. If it expires, review again.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/ai-review.png" aria-label="Enlarge screenshot of the message review with recipient and optional context">
+      <img src="../assets/workstation/ai-review.png" width="1440" height="960" alt="the message review with recipient and optional context" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>The review shows exactly what you have selected for this message.</figcaption>
+  </figure>
+</section>
+<section id="answer"><h2>Check the answer and clear the chat</h2>
+  <p>Compare the answer with the selected chart, risk settings or <a href="research.html#results">backtest results</a>. The model can make mistakes. It cannot place orders, change limits or start monitoring.</p>
+  <p>Use <strong>New chat</strong> to start over. Leaving AI Chat or changing accounts clears the conversation in LunaBot. A provider can keep its own records. To disable a saved key, choose <strong>Remove key</strong> and revoke it with OpenAI.</p>
+</section>
+<section id="trouble"><h2>If a message cannot be sent</h2>
+  <dl>
+    <dt>Model missing or chat expired</dt><dd>Check the model ID, key or local port. Choose <strong>Check model</strong> again. The preview session lasts 15 minutes.</dd>
+    <dt>Candle data unavailable</dt><dd>Confirm the tracked symbol, timeframe and available history. Remove the attachment to ask a general question.</dd>
+    <dt>Provider timeout</dt><dd>Check provider status and usage before trying again. A timeout alone cannot tell you whether the provider received the request.</dd>
+  </dl>
 </section>
 <!-- End content -->
 <nav class="pager" aria-label="Previous and next guides">
-  <a href="analysis.html"><small>← Previous</small>Analysis workspace</a>
-  <a href="../guide.html"><small>Next →</small>All guides</a>
+  <a href="reports.html"><small>← Previous</small>Trading reports</a>
+  <a href="connected-apps.html"><small>Next →</small>Connect an MCP client</a>
 </nav>
 </main>
-<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#provider">Choose a provider</a>
-<a href="#check">Check model access</a>
-<a href="#review">Review what you’re sharing</a>
-<a href="#answer">Verify and clear the answer</a></nav>
+<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#provider">Set up a model</a>
+<a href="#check">Verify access and draft a message</a>
+<a href="#context">Choose what to include</a>
+<a href="#review">Review and send once</a>
+<a href="#answer">Check the answer and clear the chat</a>
+<a href="#trouble">If a message cannot be sent</a></nav>
 <a href="settings.html#support">Get support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></aside>
 </div>
 <footer class="site-footer">
@@ -127,7 +155,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -140,6 +168,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

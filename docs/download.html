@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Get the latest stable LunaBot Windows x64 installer or ZIP and verify your download.">
+<meta name="description" content="Download LunaBot for Windows x64 and check the installer.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
 <title>Download for Windows · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/download.html">
 <link rel="icon" href="assets/lunabot.png">
@@ -21,32 +21,28 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="index.html">Product</a><a href="guide.html">User guide</a><a href="mcp.html">AI assistants</a><a href="releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="index.html">Overview</a><a href="guide.html">User guide</a><a href="mcp.html">AI &amp; MCP</a><a href="releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="download.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#install"/></svg><span>Download</span></a>
+
   </div>
 </header>
 <!-- Content -->
-<main class="wrap standalone article" id="main">
+<main id="main" class="article standalone wrap">
   <header class="article-header">
-    <p class="eyebrow">Latest stable release · Windows x64</p>
-    <h1>Download LunaBot</h1>
-    <p id="download-status" role="status" class="lead">Choose the Windows setup file in the official GitHub release.</p>
-    <div class="actions">
-      <a class="button" id="resolved-download" hidden>Download installer</a>
-      <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/latest" id="release-link">Release files & checksums ↗</a>
-    </div>
+    <p class="eyebrow">Windows x64 · Version 0.2.5</p>
+    <h1>Install LunaBot</h1>
+    <p class="lead">Download the Windows setup file, check it, then follow the setup wizard.</p>
+    <div class="actions"><!-- Installer --><a class="button" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg>Download for Windows</a><!-- End installer --></div>
+    <small>EXE · 242 MB · Unsigned installer</small>
   </header>
-  <section>
-    <h2>Check the file before opening it</h2>
-    <p>The documented installer is unsigned. Match the filename and the full SHA-256 to the same release. A matching hash checks file integrity. It cannot confirm the publisher.</p>
-    <p><a href="guides/install.html#download">Follow the verification steps →</a></p>
-  </section>
-  <section>
-    <h2>Other options</h2>
-    <p><a href="download.html?format=zip" id="alternative">Download the installer ZIP</a>. Use <strong>Extract all</strong> first. The ZIP contains the same setup program and requires installation.</p>
-    <p>Already using LunaBot? <a href="releases.html#update">Review the update checklist</a> before closing the app. Broker orders can remain active during installation.</p>
+  <section id="download-status">
+    <h2>Before running setup</h2>
+    <ol>
+      <li>Check the name and <a href="guides/install.html#download">verify the file’s SHA-256</a>. Keep Windows security protections enabled.</li>
+      <li>If you’re upgrading, <a href="releases.html#update">back up your data</a> and close LunaBot first.</li>
+      <li>On first launch, <a href="guides/install.html#welcome">set up your profile</a>. You can practise locally or connect MetaTrader 5.</li>
+    </ol>
   </section>
 </main>
 <!-- End content -->
@@ -59,7 +55,7 @@
       <a href="guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -72,6 +68,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

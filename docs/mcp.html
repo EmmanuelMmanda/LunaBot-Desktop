@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore local examples of LunaBot with an MCP assistant. Try read-only prompts and review permissions.">
+<meta name="description" content="Choose the built-in AI Chat or connect an external assistant. Explore sample workflows and copy prompts.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
-<title>AI assistants · LunaBot</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>AI Chat &amp; MCP · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/mcp.html">
 <link rel="icon" href="assets/lunabot.png">
 <link rel="preload" href="assets/Figtree-Variable.ttf" as="font" type="font/ttf" crossorigin>
@@ -22,26 +22,38 @@
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="index.html">Product</a><a href="guide.html">User guide</a><a href="mcp.html" aria-current="page">AI assistants</a><a href="releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="index.html">Overview</a><a href="guide.html">User guide</a><a href="mcp.html" aria-current="page">AI &amp; MCP</a><a href="releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="download.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <!-- Content -->
 <main class="mcp-main wrap" id="main">
   <header class="article-header">
-    <p class="eyebrow">AI assistants · MCP</p>
-    <h1>Ask about your account.</h1>
-    <p class="lead">Connect a compatible assistant through the Model Context Protocol (MCP). Choose which accounts it can read and the actions it can request.</p>
+    <p class="eyebrow">AI Chat &amp; MCP</p>
+    <h1>Choose how to use AI</h1>
+    <p class="lead">Ask about a chart inside LunaBot or give an external assistant limited access to a practice account.</p>
+    <div class="assistant-options">
+      <div>
+        <h2>AI Chat <span class="version">Preview</span></h2>
+        <p>Connect OpenAI or a compatible local model. Review each message and any candles, chat history or risk settings before sending. Chat answers are read-only.</p>
+        <a href="guides/ai.html">Set up AI Chat →</a>
+      </div>
+      <div>
+        <h2>External assistant</h2>
+        <p>Use the Model Context Protocol (MCP) to connect a client such as Codex or Claude. Choose exactly which accounts and tools it can use, then verify its first request.</p>
+        <a href="guides/connected-apps.html">Connect an MCP client →</a>
+      </div>
+    </div>
     <div class="actions">
-      <a href="#connect" class="button">Connect an assistant</a>
-      <a href="#prompts">Browse prompts →</a>
-      <a href="guides/ai.html">Built-in AI preview →</a>
+      <a href="#try-it">Try a walkthrough ↓</a>
+      <a href="#prompts">Copy a prompt ↓</a>
+      <a href="guides/mcp.html">MCP permissions and tools →</a>
     </div>
   </header>
   <section id="try-it" class="mcp-demo-section">
-    <h2>Try a sample conversation</h2>
+    <h2>Try an MCP conversation</h2>
     <p>These examples use simulated data. This page cannot access an account or send an order.</p>
     <div class="mcp-demo" hidden>
       <div class="scenario-tabs" role="group" aria-label="Choose an example">
@@ -73,7 +85,7 @@
     <noscript><p>The interactive example needs JavaScript. Read the <a href="guides/mcp.html#trade">proposal walkthrough</a> or copy a sample prompt below.</p></noscript>
   </section>
   <section id="connect" class="split">
-    <div><p class="eyebrow">Setup</p><h2>Start with read-only access.</h2>
+    <div><p class="eyebrow">Setup</p><h2>Start with read-only access</h2>
     <p>Client support and tool availability vary. Keep your credentials out of chat.</p>
     <a href="guides/connected-apps.html">Connected apps guide →</a></div>
     <ol class="steps">
@@ -84,12 +96,12 @@
     </ol>
   </section>
   <section id="prompts" class="prompt-library">
-    <h2>Prompts for Demo</h2>
+    <h2>MCP prompts for Demo</h2>
     <p>Check the permissions listed with each request. An assistant can make mistakes. Verify its answers against LunaBot before acting.</p>
 <article class="prompt-row"><div><h3>Start the day</h3><small>Account records</small></div><div><p id="prompt-0">Read my shared Demo account in LunaBot. Summarise connection status, balance, equity, open trades, pending orders and strategy activity. Flag stale prices or missing data. Make no changes.</p><button class="copy-prompt" data-copy="prompt-0" hidden="">Copy prompt</button></div></article>
 <article class="prompt-row"><div><h3>Research EUR/USD</h3><small>Account records · Research jobs</small></div><div><p id="prompt-1">Review EUR/USD on my shared Demo account. Check available bars and trading costs. Compare the existing strategies using the same dates and assumptions. Explain drawdown, trade count and limitations. Say if there is too little data to choose. Do not activate a strategy or trade.</p><button class="copy-prompt" data-copy="prompt-1" hidden="">Copy prompt</button></div></article>
 <article class="prompt-row"><div><h3>Prepare a Scout</h3><small>Account records · Trade proposals</small></div><div><p id="prompt-2">Find an EUR/USD setup to review on my Demo account using current available data and my saved limits. Explain entry, stop, target, costs, risk and when the idea becomes invalid. If no setup qualifies, say no trade. Submit a Scout only if my connection has permission. Leave execution for my review.</p><button class="copy-prompt" data-copy="prompt-2" hidden="">Copy prompt</button></div></article>
-<article class="prompt-row"><div><h3>Build a strategy draft</h3><small>Account records · Draft strategies</small></div><div><p id="prompt-3">Create a disabled EUR/USD strategy draft using a supported LunaBot strategy type. Explain the timeframe, every parameter, filters, stop and target rules. Use my broker’s exact symbol. Identify any unsupported rule instead of inventing it. Leave the draft inactive for me to review.</p><button class="copy-prompt" data-copy="prompt-3" hidden="">Copy prompt</button></div></article>
+<article class="prompt-row"><div><h3>Build a strategy draft</h3><small>Account records · Strategy drafts</small></div><div><p id="prompt-3">Create a disabled EUR/USD strategy draft using a supported LunaBot strategy type. Explain the timeframe, every parameter, filters, stop and target rules. Use my broker’s exact symbol. Identify any unsupported rule instead of inventing it. Leave the draft inactive for me to review.</p><button class="copy-prompt" data-copy="prompt-3" hidden="">Copy prompt</button></div></article>
 <article class="prompt-row"><div><h3>Preview an order</h3><small>Account records · Manual preview</small></div><div><p id="prompt-4">Help me prepare a protected EUR/USD market order on my Demo account. Ask for any missing side, size, stop or target. Preview the exact order in LunaBot and explain the estimated risk and costs. Do not submit it. Show me what I would be approving.</p><button class="copy-prompt" data-copy="prompt-4" hidden="">Copy prompt</button></div></article>
 <article class="prompt-row"><div><h3>Review my trading</h3><small>Account records · Investigations when needed</small></div><div><p id="prompt-5">Review this week’s completed trades on my shared account. Show net results, costs, losses and performance by strategy where available. Explain rejected orders using the recorded reason. Separate facts from guesses and tell me where records are missing. Do not change trades or settings.</p><button class="copy-prompt" data-copy="prompt-5" hidden="">Copy prompt</button></div></article>
     <p id="copy-status" role="status"></p>
@@ -106,7 +118,7 @@
       <a href="guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -119,6 +131,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

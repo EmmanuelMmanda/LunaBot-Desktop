@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Grant, verify or revoke an assistant’s access.">
+<meta name="description" content="Set up Codex, Claude or another compatible assistant.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'">
-<title>Connected apps · LunaBot</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Connect an MCP client · LunaBot</title>
 <link rel="canonical" href="https://emmanuelmmanda.github.io/LunaBot-Desktop/guides/connected-apps.html">
 <link rel="icon" href="../assets/lunabot.png">
 <link rel="preload" href="../assets/Figtree-Variable.ttf" as="font" type="font/ttf" crossorigin>
@@ -21,10 +21,10 @@
   <div class="wrap">
     <a class="brand" href="../index.html"><img src="../assets/lunabot.png" width="34" height="34" alt="">LunaBot</a>
     <button class="icon-button menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Menu" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#menu"/></svg></button>
-    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Product</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI assistants</a><a href="../releases.html">Releases</a></nav>
+    <nav id="primary-nav" aria-label="Main"><a href="../index.html">Overview</a><a href="../guide.html" aria-current="true">User guide</a><a href="../mcp.html">AI &amp; MCP</a><a href="../releases.html">Updates</a></nav>
     <button class="search-button" aria-label="Search guides" aria-haspopup="dialog" data-search hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#search"/></svg><span>Search guides</span><kbd>/</kbd></button>
     <label class="icon-button appearance" title="Appearance" hidden><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#theme"/></svg><select id="site-theme" aria-label="Appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-    <a class="button download-link" aria-label="Download" href="../download.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#install"/></svg><span>Download</span></a>
+    <a class="button download-link" aria-label="Download for Windows" href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/releases/download/v0.2.5/LunaBot_0.2.5_x64-setup.exe"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#windows"/></svg><span>Download</span></a>
   </div>
 </header>
 <div class="docs-layout wrap">
@@ -34,78 +34,106 @@
 <a href="mt5.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mt5"/></svg>Connect MetaTrader 5</a>
 <a href="overview.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#overview"/></svg>Overview &amp; monitoring</a>
 </section>
-<section><h2>Markets &amp; orders</h2>
+<section><h2>Market workspace</h2>
 <a href="charts.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#charts"/></svg>Charts &amp; markets</a>
+<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis</a>
 <a href="trading.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#trading"/></svg>Trade Desk &amp; orders</a>
-<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
 </section>
-<section><h2>Strategies &amp; research</h2>
+<section><h2>Strategy testing</h2>
 <a href="strategies.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#strategies"/></svg>Set up a strategy</a>
 <a href="research.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#research"/></svg>Research &amp; backtests</a>
+<a href="reports.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#reports"/></svg>Trading reports</a>
+</section>
+<section><h2>AI &amp; MCP</h2>
+<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI Chat</a>
+<a href="connected-apps.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connect an MCP client</a>
+<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use MCP tools</a>
+</section>
+<section><h2>Manage LunaBot</h2>
 <a href="operations.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#operations"/></svg>Operations</a>
-</section>
-<section><h2>Assistants &amp; settings</h2>
-<a href="connected-apps.html" aria-current="page"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg>Connected apps</a>
-<a href="mcp.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#mcp"/></svg>Use an MCP assistant</a>
 <a href="settings.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#settings"/></svg>Settings &amp; support</a>
-</section>
-<section><h2>Desktop preview</h2>
-<a href="analysis.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#analysis"/></svg>Analysis workspace</a>
-<a href="ai.html"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#ai"/></svg>AI workspace</a>
 </section>
 </nav>
 <main id="main" class="article">
 <header class="article-header">
-  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> Assistants &amp; settings</p>
-  <h1>Connected apps</h1>
-  <p class="lead">Grant, verify or revoke an assistant’s access.</p>
+  <p class="crumb"><a href="../guide.html">User guide</a> <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#chevron"/></svg> AI &amp; MCP</p>
+  <h1>Connect an MCP client</h1>
+  <p class="lead">Set up Codex, Claude or another compatible assistant.</p>
   <p class="app-path"><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#connected-apps"/></svg> Settings → Connected apps</p>
 </header>
-<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#client">Choose your client</a>
-<a href="#accounts">Limit accounts and permissions</a>
-<a href="#configure">Configure the client</a>
-<a href="#verify">Verify a real request</a>
-<a href="#manage">Manage or revoke access</a>
-<a href="#help">If the assistant cannot connect</a></nav></details>
+<details class="mobile-toc"><summary>On this page</summary><nav aria-label="Sections"><a href="#client">Create a connection</a>
+<a href="#accounts">Grant read-only access first</a>
+<a href="#configure">Set up the client on this computer</a>
+<a href="#verify">Confirm a real client request</a>
+<a href="#manage">Change access or revoke it</a>
+<a href="#help">Resolve connection errors</a></nav></details>
 <!-- Content -->
-<section id="client"><h2>Choose your client</h2>
-<ol> <li>Open <strong>Settings → Connected apps</strong>.</li> <li>Select <strong>Connect assistant</strong>.</li> <li>Choose Codex, Claude Desktop, Claude Code or Other.</li> <li> Give the connection a recognisable name and choose its access duration. </li> </ol><p>The selected assistant must support MCP. Its installation and sign-in are separate from installing LunaBot.</p>
+<section id="client"><h2>Create a connection</h2>
+  <p>Use this guide for a separate assistant that supports the Model Context Protocol (MCP). To ask questions inside LunaBot, see <a href="ai.html">AI Chat</a>.</p>
+  <ol>
+    <li>Install and sign in to your chosen client. Select your Paper or MT5 Demo account in LunaBot.</li>
+    <li>Open <strong>Settings → Connected apps</strong> from the profile menu or gear. You can also press <kbd>Ctrl</kbd> + <kbd>K</kbd> and find Settings.</li>
+    <li>Select <strong>Connect assistant</strong>. Choose Codex, Claude Code, Claude Desktop or Other MCP client.</li>
+    <li>Give it a recognisable name. Set <strong>Access expires (days)</strong> to the length of access needed, from 1 to 90 days.</li>
+  </ol>
 </section>
-<section id="accounts"><h2>Limit accounts and permissions</h2>
-<p>Select one Paper or Demo account. Start with <strong>Account records</strong> alone for a read-only check. Review every selected permission after choosing a group.</p>
- <dl><dt>Read &amp; research</dt><dd>Read balances, trades and saved records or run research.</dd>
- <dt>Strategy &amp; Scouts</dt><dd>Prepare proposals, disabled drafts or changes to Scout handling.</dd>
- <dt>Account controls</dt><dd>Change specific risk limits, trading mode or monitoring settings.</dd>
- <dt>Broker operations</dt><dd>Request orders or position changes. Manual preview and submission require separate permissions.</dd></dl>
-<figure><a class="image-open" href="../assets/connected-apps.jpg" aria-label="Enlarge screenshot">
-   <img src="../assets/connected-apps.jpg" width="1440" height="980" alt="Client and account permissions in Connected apps" loading="lazy">
-   <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
- </a><figcaption>Sample permission draft. No client is connected.</figcaption></figure>
+<section id="accounts"><h2>Grant read-only access first</h2>
+  <ol>
+    <li>Under <strong>Shared accounts</strong>, select just the practice account. Confirm its environment and masked login.</li>
+    <li>In <strong>Read &amp; research</strong>, tick only <strong>Account records</strong>. Avoid selecting the whole group for a status check.</li>
+    <li>Leave <strong>Allow Live requests</strong>, account controls and broker operations off. Check the individual permissions before selecting <strong>Create and continue</strong>.</li>
+  </ol>
+  <figure>
+    <a class="image-open" href="../assets/workstation/mcp.png" aria-label="Enlarge screenshot of the Connected apps permissions and account selection">
+      <img src="../assets/workstation/mcp.png" width="1440" height="960" alt="the Connected apps permissions and account selection" loading="lazy">
+      <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#expand"/></svg>
+    </a>
+    <figcaption>Review the shared accounts and each permission before continuing.</figcaption>
+  </figure>
 </section>
-<section id="configure"><h2>Configure the client</h2>
-<p> Select <strong>Create and continue</strong>, then follow the client setup instructions. The app can help detect supported hosts and prepare their local configuration. Use manual configuration when the guided option is unavailable.</p><p>Keep existing unrelated client settings. Restart the client if required.</p>
+<section id="configure"><h2>Set up the client on this computer</h2>
+  <ol>
+    <li>On <strong>Connect this computer</strong>, select <strong>Scan computer</strong>. If you just installed a client, choose <strong>Scan again</strong>.</li>
+    <li>Select the detected assistant and choose <strong>Set up selected</strong>. Give each client a separate connection if it needs different permissions.</li>
+    <li>Restart the selected client so it loads the configuration. If guided setup cannot finish, open <strong>Manual configuration</strong> and follow the matching instructions below.</li>
+  </ol>
+  <dl>
+    <dt>Codex</dt><dd>Merge the provided block into your user <code>.codex/config.toml</code> file. Keep any other configured servers.</dd>
+    <dt>Claude Desktop</dt><dd>Open the desktop client’s configuration and merge the generated entry into <code>mcpServers</code>.</dd>
+    <dt>Claude Code</dt><dd>Apply the provided configuration to the client’s user-level MCP settings.</dd>
+    <dt>Other clients</dt><dd>Check that the client can run a local MCP server. Use its configuration instructions with the settings LunaBot provides. Never paste the configuration into chat or a public issue.</dd>
+  </dl>
 </section>
-<section id="verify"><h2>Verify a real request</h2>
-<ol><li>Run the local connection test.</li><li>In your assistant, ask it to <a href="mcp.html#first">read account status</a> without changes.</li><li>Return to <strong>Connected apps</strong>. Check the active session and latest request. A successful local test alone cannot verify the client connection.</li></ol>
+<section id="verify"><h2>Confirm a real client request</h2>
+  <ol>
+    <li>Choose <strong>Test connection</strong> in LunaBot. This checks local setup. Select <strong>Done</strong>.</li>
+    <li>In your assistant, send the <a href="mcp.html#first">read-only status request</a>.</li>
+    <li>Return to <strong>Connected apps → Active</strong>. Check for a recent authenticated request and <strong>Client active</strong> while the session is open. Match the reply to the selected account.</li>
+  </ol>
 </section>
-<section id="manage"><h2>Manage or revoke access</h2>
-<p> Use <strong>Manage</strong> to change the connection’s accounts or permissions. Saving rotates access, so the client must reconnect. The row’s additional actions include setup, test, access rotation and revocation.</p><p>Review Scout policy separately. Research-only records ideas. Approval-required prepares eligible proposals. Automatic handling also needs the required account mode and execution permissions.</p><p>Revoking a connection stops its access. It does not close existing broker positions.</p>
+<section id="manage"><h2>Change access or revoke it</h2>
+  <p>Choose <strong>Manage</strong>, change the account selection or permissions and select <strong>Save and reconnect</strong>. The protected access changes. Reconnect the client and verify another read.</p>
+  <p>Open the connection’s <strong>•••</strong> menu for <strong>Setup client</strong>, <strong>Scout policy</strong>, <strong>Test</strong>, <strong>Rotate access</strong> or <strong>Revoke</strong>. After revocation, confirm the entry appears under <strong>Revoked</strong>. Existing broker positions and pending orders can remain open.</p>
 </section>
-<section id="help"><h2>If the assistant cannot connect</h2>
-<p> Check that the selected client is installed, its configuration loaded, LunaBot is available, the grant has not expired and the account is shared. After access rotation, update or reload the client configuration as instructed.</p><p>Never send the connection credential, broker password or licence token in a public issue.</p>
+<section id="help"><h2>Resolve connection errors</h2>
+  <dl>
+    <dt>Not detected</dt><dd>Check the client is installed for this Windows user. Scan again, then try manual setup if the client supports it.</dd>
+    <dt>Setup needed or disconnected</dt><dd>Restart the client. Check that LunaBot is available, the grant is active and the client loaded the latest configuration.</dd>
+    <dt>Permission denied</dt><dd>Check the exact account and <a href="mcp.html#permissions">required permission</a>. Keep the connection read-only if broader access is unnecessary.</dd>
+  </dl>
 </section>
 <!-- End content -->
 <nav class="pager" aria-label="Previous and next guides">
-  <a href="operations.html"><small>← Previous</small>Operations</a>
-  <a href="mcp.html"><small>Next →</small>Use an MCP assistant</a>
+  <a href="ai.html"><small>← Previous</small>AI Chat</a>
+  <a href="mcp.html"><small>Next →</small>Use MCP tools</a>
 </nav>
 </main>
-<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#client">Choose your client</a>
-<a href="#accounts">Limit accounts and permissions</a>
-<a href="#configure">Configure the client</a>
-<a href="#verify">Verify a real request</a>
-<a href="#manage">Manage or revoke access</a>
-<a href="#help">If the assistant cannot connect</a></nav>
+<aside class="page-toc"><h2>On this page</h2><nav aria-label="Sections"><a href="#client">Create a connection</a>
+<a href="#accounts">Grant read-only access first</a>
+<a href="#configure">Set up the client on this computer</a>
+<a href="#verify">Confirm a real client request</a>
+<a href="#manage">Change access or revoke it</a>
+<a href="#help">Resolve connection errors</a></nav>
 <a href="settings.html#support">Get support <svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#arrow"/></svg></a></aside>
 </div>
 <footer class="site-footer">
@@ -117,7 +145,7 @@
       <a href="../guides/settings.html#support">Support</a>
       <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop">GitHub ↗</a>
     </nav>
-    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="https://github.com/EmmanuelMmanda/LunaBot-Desktop/blob/main/docs/PRODUCT-LIMITS.md">Product limits ↗</a></p>
+    <p>Trading involves risk. Simulated and historical results cannot predict future returns. <a href="../releases.html#limits">Trading risks</a></p>
   </div>
 </footer>
 <dialog id="search-dialog" aria-label="Search guides">
@@ -130,6 +158,7 @@
 </dialog>
 <dialog id="image-dialog" aria-labelledby="image-title">
   <div class="toolbar"><strong id="image-title"></strong>
+    <button class="quiet-button" id="image-zoom" aria-pressed="false">Actual size</button>
     <button class="icon-button" aria-label="Close image" data-close autofocus><svg class="icon" aria-hidden="true"><use href="../assets/icons.svg#close"/></svg></button>
   </div>
   <div class="image-scroll" role="region" aria-label="Enlarged screenshot" tabindex="0"><img id="image-full" alt=""></div>

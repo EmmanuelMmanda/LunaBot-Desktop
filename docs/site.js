@@ -110,6 +110,8 @@ for (const link of $$('.image-open')) {
     $('#image-title').textContent = source.alt;
     $('#image-full').src = source.src;
     $('#image-caption').textContent = (caption.querySelector('span') || caption).textContent;
+    $('#image-zoom').setAttribute('aria-pressed', 'false');
+    $('.image-scroll').classList.remove('actual-size');
     viewer.showModal();
     $('.image-scroll').scrollTo(0, 0);
   });
@@ -253,55 +255,9 @@ search.addEventListener('keydown', (event) => {
   }
 });
 
-// Contact GitHub only after the visitor chooses Download. Never use a cached release.
-async function resolveDownload(status) {
-  const params = new URLSearchParams(location.search);
-  const archive = params.get('format') === 'zip';
-  const alternative = $('#alternative');
-  if (archive) {
-    alternative.href = 'download.html';
-    alternative.textContent = 'Download the EXE instead';
-  }
-  if (params.get('channel') === 'pilot') {
-    status.textContent = 'The pilot link has retired. Choose the latest stable release below.';
-    return;
-  }
-  status.textContent = 'Checking the latest stable release on GitHub…';
-  const repo = 'EmmanuelMmanda/LunaBot-Desktop';
-  const timer = new AbortController();
-  const timeout = setTimeout(() => timer.abort(), 10000);
-  try {
-    const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest', {
-      cache: 'no-store',
-      credentials: 'omit',
-      redirect: 'error',
-      signal: timer.signal,
-    });
-    if (!response.ok) throw Error();
-    const { draft, prerelease, tag_name: tag, assets } = await response.json();
-    if (draft !== false || prerelease !== false || !/^v?\d+\.\d+\.\d+$/.test(tag)) throw Error();
-    const filename = 'LunaBot_' + tag.replace(/^v/, '') + '_x64-setup.' + (archive ? 'zip' : 'exe');
-    const releases = 'https://github.com/' + repo + '/releases/';
-    const url = releases + 'download/' + tag + '/' + filename;
-    const matches = assets.filter((asset) => asset.name === filename);
-    if (archive && !matches.length) {
-      status.textContent = 'No installer ZIP was found. Choose the Windows EXE or review the release files.';
-      return;
-    }
-    if (matches.length !== 1 || matches[0].browser_download_url !== url) throw Error();
-    $('#release-link').href = releases + 'tag/' + tag;
-    const button = $('#resolved-download');
-    button.href = url;
-    button.textContent = 'Download ' + tag + (archive ? ' ZIP' : ' EXE');
-    button.hidden = false;
-    status.textContent =
-      'Requesting ' + filename + '. If your download does not start, use the button below.';
-    location.assign(url);
-  } catch {
-    status.textContent =
-      'The latest installer could not be verified. Open the release files on GitHub or reload to retry.';
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-if ($('#download-status')) resolveDownload($('#download-status'));
+// Preserve natural pixels when inspecting controls in a large screenshot.
+$('#image-zoom').addEventListener('click', (event) => {
+  const zoomed = $('.image-scroll').classList.toggle('actual-size');
+  event.currentTarget.setAttribute('aria-pressed', String(zoomed));
+  $('.image-scroll').scrollTo(0, 0);
+});
